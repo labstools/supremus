@@ -5,6 +5,8 @@ import { useCart } from "@/context/CartContext";
 import { isStoreOpen, getStoreStatus } from "@/data/storeConfig";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { OptionGroup } from "@/components/product/OptionGroup";
+import { ObservationField } from "@/components/product/ObservationField";
 
 interface ProductModalProps {
   product: Product;
@@ -94,22 +96,23 @@ export function ProductModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-end sm:items-center justify-center">
+    <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur supports-[backdrop-filter]:backdrop-blur-sm flex items-end sm:items-center justify-center">
       <div
         className="
-          bg-white 
-          w-full 
-          max-w-lg 
-          h-[90vh] 
-          rounded-t-2xl sm:rounded-2xl 
-          overflow-hidden 
-          flex flex-col 
-          shadow-xl
-          animate-in 
-          slide-in-from-bottom 
-          fade-in 
-          duration-300
-        "
+        bg-white 
+        w-full 
+        max-w-lg 
+        h-[100dvh] 
+        max-h-[100dvh]
+        rounded-none sm:rounded-2xl 
+        overflow-hidden 
+        flex flex-col 
+        shadow-xl
+        animate-in 
+        slide-in-from-bottom 
+        fade-in 
+        duration-300
+      "
       >
         {/* IMAGEM */}
         <div className="relative w-full aspect-[16/9] bg-gray-100 overflow-hidden shrink-0">
@@ -153,90 +156,31 @@ export function ProductModal({
         )}
 
         {/* CONTEÚDO */}
-        <div className="flex-1 overflow-y-auto p-4">
-          {adicionais.length > 0 && (
-            <div className="mb-6">
-              <h3 className="font-semibold mb-2">
-                Escolha 2 adicionais
-                <div className="text-xs text-gray-500 flex gap-2 mt-1">
-                  <span>(Min: {MIN_ADICIONAIS})</span>
-                  <span>(Max: {MAX_ADICIONAIS})</span>
-                  <span className="text-red-500">Obrigatório</span>
-                </div>
-              </h3>
+        {/* CONTEÚDO */}
+        <div className="flex-1 overflow-y-auto p-4 overscroll-contain touch-pan-y">
+          <OptionGroup
+            title="Escolha 2 adicionais"
+            items={adicionais}
+            selected={selectedAdicionais}
+            onToggle={toggleAdicional}
+            min={MIN_ADICIONAIS}
+            max={MAX_ADICIONAIS}
+            required
+          />
 
-              <div className="flex flex-col gap-2">
-                {adicionais.map((item) => {
-                  const isSelected = selectedAdicionais.includes(item);
-                  return (
-                    <button
-                      key={item}
-                      onClick={() => toggleAdicional(item)}
-                      className={cn(
-                        "flex items-center justify-between p-3 rounded-lg border transition active:scale-[0.98]",
-                        isSelected
-                          ? "border-purple-600 bg-[#F7F2FA]"
-                          : "border-gray-300"
-                      )}
-                    >
-                      <span className="text-sm font-medium">{item}</span>
-                      {isSelected && (
-                        <Check className="w-4 h-4 text-purple-600" />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+          <OptionGroup
+            title="Coberturas"
+            items={coberturas}
+            selected={selectedCoberturas}
+            onToggle={toggleCobertura}
+            highlight
+          />
 
-          {coberturas.length > 0 && (
-            <div className="mb-6">
-              <h3 className="font-semibold mb-3">
-                Coberturas
-                <span className="ml-2 text-sm text-gray-500">(opcional)</span>
-              </h3>
-
-              <div className="flex flex-col gap-2">
-                {coberturas.map((item) => {
-                  const isSelected = selectedCoberturas.includes(item);
-                  return (
-                    <button
-                      key={item}
-                      onClick={() => toggleCobertura(item)}
-                      className={cn(
-                        "flex items-center justify-between p-3 rounded-lg border transition active:scale-[0.98]",
-                        isSelected
-                          ? "border-purple-600 bg-[#F7F2FA]"
-                          : "border-gray-300"
-                      )}
-                    >
-                      <span className="text-sm font-medium">{item}</span>
-                      {isSelected && (
-                        <Check className="w-4 h-4 text-purple-600" />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* OBSERVAÇÃO */}
-          <div>
-            <h3 className="font-semibold mb-2">Observações</h3>
-            <textarea
-              value={observation}
-              onChange={(e) => setObservation(e.target.value)}
-              placeholder="Ex: Sem açúcar, bem gelado..."
-              rows={3}
-              className="w-full p-3 rounded-lg border resize-none focus:ring-2 focus:ring-purple-500"
-            />
-          </div>
+          <ObservationField value={observation} onChange={setObservation} />
         </div>
 
         {/* FOOTER */}
-        <div className="sticky bottom-0 p-4 bg-white border-t shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+        <div className="sticky bottom-0 p-4 bg-white border-t shadow-[0_-4px_20px_rgba(0,0,0,0.06)] pb-[env(safe-area-inset-bottom)]">
           <div className="flex justify-between items-center mb-3">
             <div className="flex items-center gap-3">
               <button
