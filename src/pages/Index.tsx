@@ -33,7 +33,8 @@ function StorePage() {
       {selectedProduct && (
         <ProductModal 
           product={selectedProduct} 
-          onClose={() => setSelectedProduct(null)} 
+          onClose={() => setSelectedProduct(null)}
+          onOpenCart={() => setIsCartOpen(true)}
         />
       )}
       
