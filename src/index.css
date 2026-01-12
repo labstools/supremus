@@ -111,3 +111,11 @@
     background-clip: text;
   }
 }
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  overscroll-behavior-y: contain;
+}
