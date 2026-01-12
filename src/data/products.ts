@@ -1,3 +1,5 @@
+import acaiImage from "@/assets/Acai300ml.png";
+
 export interface Product {
   id: string;
   name: string;
@@ -12,6 +14,7 @@ export interface Adicional {
   id: string;
   name: string;
   price: number;
+  required?: boolean;
 }
 
 export interface ProductOptionGroup {
@@ -53,6 +56,7 @@ export const products: Product[] = [
     price: 12.1,
     description:
       "Açaí super cremoso de 300ml com direito a cobertura e 2 adicionais!",
+    image: acaiImage,
     adicionais: [
       "CREME DE COOKIES",
       "CREME DE AVELÃ",

@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { X, Minus, Plus, Check, AlertCircle } from "lucide-react";
 import { Product } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { isStoreOpen, getStoreStatus } from "@/data/storeConfig";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { OptionGroup } from "@/components/product/OptionGroup";
+import { ObservationField } from "@/components/product/ObservationField";
 
 interface ProductModalProps {
   product: Product;
@@ -26,24 +28,27 @@ export function ProductModal({
 
   const storeStatus = getStoreStatus();
 
-  // Regras
   const MIN_ADICIONAIS = 1;
   const MAX_ADICIONAIS = 2;
 
   const adicionais = product.adicionais ?? [];
   const coberturas = product.coberturas ?? [];
 
+  // Trava scroll do fundo (comportamento profissional)
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, []);
+
   const toggleAdicional = (item: string) => {
     setSelectedAdicionais((prev) => {
-      if (prev.includes(item)) {
-        return prev.filter((i) => i !== item);
-      }
-
+      if (prev.includes(item)) return prev.filter((i) => i !== item);
       if (prev.length >= MAX_ADICIONAIS) {
         toast.error(`Máximo de ${MAX_ADICIONAIS} adicionais`);
         return prev;
       }
-
       return [...prev, item];
     });
   };
@@ -91,168 +96,123 @@ export function ProductModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center">
-      <div className="bg-white w-full max-w-lg max-h-[90vh] rounded-t-2xl sm:rounded-2xl overflow-hidden flex flex-col shadow-xl">
-        {/* HEADER */}
-        <div className="flex items-center justify-between p-4 border-b border-gray-200">
-          <div>
-            <h2 className="text-lg font-bold text-gray-900">{product.name}</h2>
-            <p className="text-sm text-gray-500">{product.size}</p>
-          </div>
+    <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur supports-[backdrop-filter]:backdrop-blur-sm flex items-end sm:items-center justify-center">
+      <div
+        className="
+        bg-white 
+        w-full 
+        max-w-lg 
+        h-[100dvh] 
+        max-h-[100dvh]
+        rounded-none sm:rounded-2xl 
+        overflow-hidden 
+        flex flex-col 
+        shadow-xl
+        animate-in 
+        slide-in-from-bottom 
+        fade-in 
+        duration-300
+      "
+      >
+        {/* IMAGEM */}
+        <div className="relative w-full aspect-[16/9] bg-gray-100 overflow-hidden shrink-0">
+          {product.image ? (
+            <img
+              src={product.image}
+              alt={product.name}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center text-gray-400">
+              Sem imagem
+            </div>
+          )}
+
           <button
             onClick={onClose}
-            className="p-2 rounded-full hover:bg-gray-100"
+            className="absolute top-3 right-3 bg-black/50 text-white rounded-full p-2 backdrop-blur-md shadow-lg hover:scale-105 transition"
           >
-            <X className="w-5 h-5 text-gray-600" />
+            <X className="w-5 h-5" />
           </button>
+        </div>
+
+        {/* INFORMAÇÕES */}
+        <div className="p-4 border-b shrink-0">
+          <h2 className="text-lg font-bold text-gray-900 leading-tight">
+            {product.name}
+          </h2>
+          <p className="text-sm text-gray-500 mt-1">{product.size}</p>
+          <p className="text-lg font-bold text-purple-700 mt-2">
+            R$ {product.price.toFixed(2).replace(".", ",")}
+          </p>
         </div>
 
         {/* LOJA FECHADA */}
         {!storeStatus.isOpen && (
-          <div className="mx-4 mt-4 p-3 bg-red-50 border border-red-200 rounded-lg flex items-center gap-2">
+          <div className="mx-4 mt-3 p-3 bg-red-50 border border-red-200 rounded-lg flex items-center gap-2">
             <AlertCircle className="w-5 h-5 text-red-600" />
             <p className="text-sm text-red-600">{storeStatus.message}</p>
           </div>
         )}
 
         {/* CONTEÚDO */}
-        <div className="flex-1 overflow-y-auto p-4">
-          {/* ADICIONAIS */}
-          {adicionais.length > 0 && (
-            <div className="mb-6">
-              <h3 className="font-semibold text-gray-900 mb-2">
-                <div className="text-sm sm:text-base">Escolha 2 adicionais</div>
 
-                <div className="text-xs sm:text-sm text-gray-500 flex flex-wrap gap-2">
-                  <span>(Min: {MIN_ADICIONAIS})</span>
-                  <span>(Max: {MAX_ADICIONAIS})</span>
-                  <span className="text-red-500">Obrigatório</span>
-                </div>
-              </h3>
+        <div className="flex-1 overflow-y-auto p-4 min-h-0">
+          <OptionGroup
+            title="Escolha 2 adicionais"
+            items={adicionais}
+            selected={selectedAdicionais}
+            onToggle={toggleAdicional}
+            min={MIN_ADICIONAIS}
+            max={MAX_ADICIONAIS}
+            required
+          />
 
-              <div className="flex flex-col gap-2">
-                {adicionais.map((item) => {
-                  const isSelected = selectedAdicionais.includes(item);
+          <OptionGroup
+            title="Coberturas"
+            items={coberturas}
+            selected={selectedCoberturas}
+            onToggle={toggleCobertura}
+            highlight
+          />
 
-                  return (
-                    <button
-                      key={item}
-                      onClick={() => toggleAdicional(item)}
-                      className={cn(
-                        "flex items-center justify-between p-3 rounded-lg border text-left transition-colors",
-                        isSelected
-                          ? "border-purple-600 bg-[#F7F2FA]"
-                          : "border-gray-300 hover:border-purple-400"
-                      )}
-                    >
-                      <span className="text-sm font-medium text-gray-900 truncate">
-                        {item}
-                      </span>
-                      {isSelected && (
-                        <Check className="w-4 h-4 text-purple-600 ml-2" />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* COBERTURAS */}
-          {coberturas.length > 0 && (
-            <div className="mb-6">
-              <h3 className="font-semibold text-gray-900 mb-3">
-                Coberturas
-                <span className="ml-2 text-sm text-gray-500">(opcional)</span>
-              </h3>
-
-              <div className="flex flex-col gap-2">
-                {coberturas.map((item) => {
-                  const isSelected = selectedCoberturas.includes(item);
-
-                  return (
-                    <button
-                      key={item}
-                      onClick={() => toggleCobertura(item)}
-                      className={cn(
-                        "flex items-center justify-between p-3 rounded-lg border text-left transition-colors",
-                        isSelected
-                          ? "border-purple-600 bg-[#F7F2FA]"
-                          : "border-gray-300 hover:border-purple-400"
-                      )}
-                    >
-                      <span className="text-sm font-medium text-gray-900 truncate">
-                        {item}
-                      </span>
-                      {isSelected && (
-                        <Check className="w-4 h-4 text-purple-600 ml-2" />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* OBSERVAÇÃO */}
-          <div>
-            <h3 className="font-semibold text-gray-900 mb-2">Observações</h3>
-            <textarea
-              value={observation}
-              onChange={(e) => setObservation(e.target.value)}
-              placeholder="Ex: Sem açúcar, bem gelado..."
-              rows={3}
-              maxLength={200}
-              className="
-    w-full
-    p-3
-    rounded-lg
-    border border-gray-300
-    text-gray-900
-    placeholder:text-gray-400
-    resize-none
-    overflow-y-auto
-    focus:outline-none
-    focus:ring-2
-    focus:ring-purple-500
-    break-words
-  "
-            />
-          </div>
+          <ObservationField value={observation} onChange={setObservation} />
         </div>
 
         {/* FOOTER */}
-        <div className="p-4 border-t border-gray-200 bg-white">
-          <div className="flex justify-between items-center mb-4">
+        <div className="sticky bottom-0 p-4 bg-white border-t shadow-[0_-4px_20px_rgba(0,0,0,0.06)] pb-[env(safe-area-inset-bottom)]">
+          <div className="flex justify-between items-center mb-3">
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                className="w-8 h-8 bg-gray-200 rounded-full"
+                className="w-8 h-8 bg-gray-200 rounded-full active:scale-95 transition"
               >
                 <Minus className="w-4 h-4 mx-auto" />
               </button>
+
               <span className="font-bold">{quantity}</span>
+
               <button
                 onClick={() => setQuantity(quantity + 1)}
-                className="w-8 h-8 bg-gray-200 rounded-full"
+                className="w-8 h-8 bg-gray-200 rounded-full active:scale-95 transition"
               >
                 <Plus className="w-4 h-4 mx-auto" />
               </button>
             </div>
 
-            <p className="text-lg font-bold text-purple-700">
+            <span className="font-bold text-purple-700">
               R$ {itemTotal.toFixed(2).replace(".", ",")}
-            </p>
+            </span>
           </div>
 
           <button
             onClick={handleAddToCart}
             disabled={!storeStatus.isOpen || !canAdd}
             className={cn(
-              "w-full py-3 font-semibold rounded-lg",
+              "w-full py-3 font-semibold rounded-lg transition active:scale-[0.98]",
               storeStatus.isOpen && canAdd
                 ? "bg-purple-600 text-white hover:bg-purple-700"
-                : "bg-gray-300 text-gray-500 cursor-not-allowed"
+                : "bg-gray-300 text-gray-500"
             )}
           >
             {!storeStatus.isOpen

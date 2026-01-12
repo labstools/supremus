@@ -1,5 +1,4 @@
-import { Product } from '@/data/products';
-import { Plus } from 'lucide-react';
+import { Product } from "@/data/products";
 
 interface ProductCardProps {
   product: Product;
@@ -8,34 +7,55 @@ interface ProductCardProps {
 
 export function ProductCard({ product, onSelect }: ProductCardProps) {
   return (
-    <div 
-      className="bg-card rounded-lg border border-border p-4 flex justify-between items-start gap-4 animate-fade-in cursor-pointer hover:border-primary/50 transition-colors"
+    <div
       onClick={() => onSelect(product)}
+      className="
+        flex gap-4 p-4
+        border border-border
+        rounded-xl
+        bg-white
+        cursor-pointer
+        transition-all
+        hover:shadow-sm hover:border-primary/40
+        active:scale-[0.98]
+        items-stretch
+      "
     >
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 mb-1">
-          <h3 className="font-semibold text-foreground">{product.name}</h3>
-          <span className="px-2 py-0.5 bg-accent text-accent-foreground text-xs font-medium rounded-full">
-            {product.size}
-          </span>
-        </div>
-        {product.description && (
-          <p className="text-sm text-muted-foreground mb-2">{product.description}</p>
+      {/* IMAGEM PROFISSIONAL */}
+      <div className="w-28 flex-shrink-0 relative overflow-hidden rounded-lg border bg-gray-100">
+        {product.image ? (
+          <img
+            src={product.image}
+            alt={product.name}
+            loading="lazy"
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          // Fallback elegante se não houver imagem
+          <div className="w-full h-full flex items-center justify-center text-xs text-gray-400">
+            Sem imagem
+          </div>
         )}
-        <p className="text-lg font-bold text-primary">
-          R$ {product.price.toFixed(2).replace('.', ',')}
+      </div>
+
+      {/* CONTEÚDO */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        <h3 className="font-semibold text-purple-700 text-sm leading-snug">
+          {product.name}
+        </h3>
+
+        {product.description && (
+          <p className="text-xs text-gray-600 mt-1 leading-snug">
+            {product.description}
+          </p>
+        )}
+
+        <div className="flex-1" />
+
+        <p className="text-sm font-bold text-gray-900 mt-2">
+          R$ {product.price.toFixed(2).replace(".", ",")}
         </p>
       </div>
-      
-      <button
-        onClick={(e) => {
-          e.stopPropagation();
-          onSelect(product);
-        }}
-        className="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center hover:opacity-90 transition-opacity"
-      >
-        <Plus className="w-5 h-5" />
-      </button>
     </div>
   );
 }

@@ -117,7 +117,19 @@ export function Cart({ isOpen, onClose }: CartProps) {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex items-end sm:items-center justify-center">
-      <div className="bg-white w-full max-w-lg max-h-[90vh] rounded-t-2xl sm:rounded-2xl overflow-hidden flex flex-col shadow-xl">
+      <div
+        className="
+    bg-white 
+    w-full 
+    max-w-lg 
+    h-[100dvh] 
+    max-h-[100dvh]
+    rounded-none sm:rounded-2xl 
+    overflow-hidden 
+    flex flex-col 
+    shadow-xl
+  "
+      >
         {/* HEADER */}
         <div className="flex items-center justify-between p-4 border-b border-gray-200">
           <h2 className="text-lg font-bold text-gray-900">Seu Pedido</h2>
@@ -130,7 +142,7 @@ export function Cart({ isOpen, onClose }: CartProps) {
         </div>
 
         {/* ITENS */}
-        <div className="flex-1 overflow-y-auto p-4 bg-white">
+        <div className="flex-1 overflow-y-auto p-4 bg-white min-h-0 overscroll-contain touch-pan-y">
           {items.length === 0 ? (
             <div className="text-center py-12">
               <p className="text-gray-500">Seu carrinho está vazio</p>
@@ -236,7 +248,7 @@ export function Cart({ isOpen, onClose }: CartProps) {
 
         {/* FOOTER */}
         {items.length > 0 && (
-          <div className="p-4 border-t border-gray-200 bg-white">
+          <div className="p-4 border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)]">
             <div className="flex justify-between mb-4">
               <span>Total</span>
               <span className="font-bold text-lg">{formatCurrency(total)}</span>
