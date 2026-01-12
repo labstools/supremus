@@ -1,4 +1,4 @@
-import { Product } from '@/data/products';
+import { Product } from "@/data/products";
 
 interface ProductCardProps {
   product: Product;
@@ -53,7 +53,7 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
         <div className="flex-1" />
 
         <p className="text-sm font-bold text-gray-900 mt-2">
-          R$ {product.price.toFixed(2).replace('.', ',')}
+          R$ {product.price.toFixed(2).replace(".", ",")}
         </p>
       </div>
     </div>
