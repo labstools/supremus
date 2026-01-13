@@ -65,21 +65,31 @@ export function CartStepItems({ onClose, onNext }: Props) {
         )}
       </div>
 
-      {/* Footer */}
-      <div className="p-4 border-t">
-        <div className="flex justify-between mb-3">
-          <span>Total</span>
-          <strong>R$ {total.toFixed(2).replace(".", ",")}</strong>
-        </div>
+     {/* Footer */}
+<div className="p-4 border-t space-y-3">
+  <div className="flex justify-between">
+    <span>Total</span>
+    <strong>R$ {total.toFixed(2).replace(".", ",")}</strong>
+  </div>
 
-        <button
-          onClick={onNext}
-          disabled={items.length === 0}
-          className="w-full bg-purple-600 text-white py-3 rounded-lg disabled:bg-gray-300"
-        >
-          Próximo
-        </button>
-      </div>
+  {/* Botão voltar para início / continuar comprando */}
+  <button
+    onClick={onClose}
+    className="w-full border border-purple-600 text-purple-600 py-3 rounded-lg font-medium"
+  >
+    {items.length === 0 ? "Ir para o início" : "Continuar comprando"}
+  </button>
+
+  {/* Botão próximo */}
+  <button
+    onClick={onNext}
+    disabled={items.length === 0}
+    className="w-full bg-purple-600 text-white py-3 rounded-lg disabled:bg-gray-300"
+  >
+    Próximo
+  </button>
+</div>
+
     </>
   );
 }

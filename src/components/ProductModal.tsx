@@ -297,7 +297,7 @@ export function ProductModal({
             onClick={handleAddToCart}
             disabled={!storeStatus.isOpen || !canAdd}
             className={cn(
-              "w-full py-3 font-semibold rounded-lg transition active:scale-[0.98]",
+              "w-full py-3 font-semibold rounded-lg transition active:scale-[0.98] mb-2",
               storeStatus.isOpen && canAdd
                 ? "bg-purple-600 text-white hover:bg-purple-700"
                 : "bg-gray-300 text-gray-500"
