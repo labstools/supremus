@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { OptionGroup } from "@/components/product/OptionGroup";
 import { ObservationField } from "@/components/product/ObservationField";
+import { OptionType } from "@/data/products";
 
 interface ProductModalProps {
   product: Product;
@@ -47,37 +48,37 @@ export function ProductModal({
   }, []);
 
   const toggleAdicional = (item: string) => {
-  setSelectedAdicionais((prev) => {
-    if (prev.includes(item)) return prev.filter((i) => i !== item);
-    if (prev.length >= MAX_ADICIONAIS) {
-      toast.error(`Máximo de ${MAX_ADICIONAIS} adicionais`);
-      return prev;
-    }
-    return [...prev, item];
-  });
-};
+    setSelectedAdicionais((prev) => {
+      if (prev.includes(item)) return prev.filter((i) => i !== item);
+      if (prev.length >= MAX_ADICIONAIS) {
+        toast.error(`Máximo de ${MAX_ADICIONAIS} adicionais`);
+        return prev;
+      }
+      return [...prev, item];
+    });
+  };
 
-const toggleCobertura = (item: string) => {
-  setSelectedCoberturas((prev) =>
-    prev.includes(item) ? prev.filter((i) => i !== item) : [...prev, item]
-  );
-};
+  const toggleCobertura = (item: string) => {
+    setSelectedCoberturas((prev) =>
+      prev.includes(item) ? prev.filter((i) => i !== item) : [...prev, item]
+    );
+  };
 
-const MIN_SABORES = 1;
-const MAX_SABORES = isGelato ? 2 : 1;
+  const MIN_SABORES = 1;
+  const MAX_SABORES = isGelato ? 2 : 1;
 
-const toggleSabor = (item: string) => {
-  setSelectedSabores((prev) => {
-    if (prev.includes(item)) return prev.filter((s) => s !== item);
+  const toggleSabor = (item: string) => {
+    setSelectedSabores((prev) => {
+      if (prev.includes(item)) return prev.filter((s) => s !== item);
 
-    if (prev.length >= MAX_SABORES) {
-      toast.error(`Máximo de ${MAX_SABORES} sabores`);
-      return prev;
-    }
+      if (prev.length >= MAX_SABORES) {
+        toast.error(`Máximo de ${MAX_SABORES} sabores`);
+        return prev;
+      }
 
-    return [...prev, item];
-  });
-};
+      return [...prev, item];
+    });
+  };
 
   const precisaAdicional = adicionais.length > 0;
   const precisaSabor = sabores.length > 0;
@@ -102,14 +103,25 @@ const toggleSabor = (item: string) => {
     }
 
     const adicionaisFormatados = [
-      ...selectedSabores,
-      ...selectedAdicionais,
-      ...selectedCoberturas,
-    ].map((name) => ({
-      id: name.toLowerCase().replace(/\s+/g, "-"),
-      name,
-      price: 0,
-    }));
+      ...selectedSabores.map((name) => ({
+        id: name.toLowerCase().replace(/\s+/g, "-"),
+        name,
+        price: 0,
+        type: "sabor" as OptionType,
+      })),
+      ...selectedAdicionais.map((name) => ({
+        id: name.toLowerCase().replace(/\s+/g, "-"),
+        name,
+        price: 0,
+        type: "adicional" as OptionType,
+      })),
+      ...selectedCoberturas.map((name) => ({
+        id: name.toLowerCase().replace(/\s+/g, "-"),
+        name,
+        price: 0,
+        type: "cobertura" as OptionType,
+      })),
+    ];
 
     addItem({
       product,
@@ -123,23 +135,26 @@ const toggleSabor = (item: string) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur supports-[backdrop-filter]:backdrop-blur-sm flex items-end sm:items-center justify-center">
+    <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur supports-[backdrop-filter]:backdrop-blur-sm flex items-end sm:items-center sm:justify-center min-h-[100dvh]">
       <div
         className="
-        bg-white 
-        w-full 
-        max-w-lg 
-        h-[100dvh] 
-        max-h-[100dvh]
-        rounded-none sm:rounded-2xl 
-        overflow-hidden 
-        flex flex-col 
-        shadow-xl
-        animate-in 
-        slide-in-from-bottom 
-        fade-in 
-        duration-300
-      "
+    bg-white 
+    w-full 
+    max-w-lg sm:max-w-xl md:max-w-2xl
+
+    max-h-[100dvh]
+    h-auto
+    sm:h-auto
+    sm:max-h-[90vh]
+    rounded-none sm:rounded-2xl 
+    overflow-hidden 
+    flex flex-col 
+    shadow-xl
+    animate-in 
+    slide-in-from-bottom 
+    fade-in 
+    duration-300
+  "
       >
         {/* IMAGEM */}
         <div className="relative w-full aspect-[16/9] bg-gray-100 overflow-hidden shrink-0">
@@ -194,31 +209,34 @@ const toggleSabor = (item: string) => {
               min={MIN_ADICIONAIS}
               max={MAX_ADICIONAIS}
               required
+              highlight
             />
           )}
 
           {isGelato && sabores.length > 0 && (
             <OptionGroup
-              title="Escolha os sabores"
+              title="Sabores"
               items={sabores}
               selected={selectedSabores}
               onToggle={toggleSabor}
               min={1}
-              max={2} 
+              max={2}
               required
+              highlight
             />
           )}
 
           {/* NÃO GELATO (açaí e milkshake continuam iguais) */}
           {!isGelato && sabores.length > 0 && (
             <OptionGroup
-              title="Escolha 1 sabor"
+              title="Sabores"
               items={sabores}
               selected={selectedSabores}
               onToggle={toggleSabor}
               min={1}
               max={1}
               required
+              highlight
             />
           )}
 
@@ -231,6 +249,7 @@ const toggleSabor = (item: string) => {
               min={MIN_ADICIONAIS}
               max={MAX_ADICIONAIS}
               required
+              highlight
             />
           )}
 
