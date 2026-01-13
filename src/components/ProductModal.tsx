@@ -25,6 +25,7 @@ export function ProductModal({
   const [selectedCoberturas, setSelectedCoberturas] = useState<string[]>([]);
   const [quantity, setQuantity] = useState(1);
   const [observation, setObservation] = useState("");
+  const [selectedSabores, setSelectedSabores] = useState<string[]>([]);
 
   const storeStatus = getStoreStatus();
 
@@ -32,7 +33,10 @@ export function ProductModal({
   const MAX_ADICIONAIS = 2;
 
   const adicionais = product.adicionais ?? [];
+  const sabores = product.sabores ?? [];
   const coberturas = product.coberturas ?? [];
+
+  const isGelato = product.category === "gelatos";
 
   // Trava scroll do fundo (comportamento profissional)
   useEffect(() => {
@@ -43,23 +47,45 @@ export function ProductModal({
   }, []);
 
   const toggleAdicional = (item: string) => {
-    setSelectedAdicionais((prev) => {
-      if (prev.includes(item)) return prev.filter((i) => i !== item);
-      if (prev.length >= MAX_ADICIONAIS) {
-        toast.error(`Máximo de ${MAX_ADICIONAIS} adicionais`);
-        return prev;
-      }
-      return [...prev, item];
-    });
-  };
+  setSelectedAdicionais((prev) => {
+    if (prev.includes(item)) return prev.filter((i) => i !== item);
+    if (prev.length >= MAX_ADICIONAIS) {
+      toast.error(`Máximo de ${MAX_ADICIONAIS} adicionais`);
+      return prev;
+    }
+    return [...prev, item];
+  });
+};
 
-  const toggleCobertura = (item: string) => {
-    setSelectedCoberturas((prev) =>
-      prev.includes(item) ? prev.filter((i) => i !== item) : [...prev, item]
-    );
-  };
+const toggleCobertura = (item: string) => {
+  setSelectedCoberturas((prev) =>
+    prev.includes(item) ? prev.filter((i) => i !== item) : [...prev, item]
+  );
+};
 
-  const canAdd = selectedAdicionais.length >= MIN_ADICIONAIS;
+const MIN_SABORES = 1;
+const MAX_SABORES = isGelato ? 2 : 1;
+
+const toggleSabor = (item: string) => {
+  setSelectedSabores((prev) => {
+    if (prev.includes(item)) return prev.filter((s) => s !== item);
+
+    if (prev.length >= MAX_SABORES) {
+      toast.error(`Máximo de ${MAX_SABORES} sabores`);
+      return prev;
+    }
+
+    return [...prev, item];
+  });
+};
+
+  const precisaAdicional = adicionais.length > 0;
+  const precisaSabor = sabores.length > 0;
+
+  const canAdd =
+    (!precisaAdicional || selectedAdicionais.length >= MIN_ADICIONAIS) &&
+    (!precisaSabor || selectedSabores.length >= MIN_SABORES);
+
   const itemTotal = product.price * quantity;
 
   const handleAddToCart = () => {
@@ -76,6 +102,7 @@ export function ProductModal({
     }
 
     const adicionaisFormatados = [
+      ...selectedSabores,
       ...selectedAdicionais,
       ...selectedCoberturas,
     ].map((name) => ({
@@ -85,11 +112,11 @@ export function ProductModal({
     }));
 
     addItem({
-  product,
-  adicionais: adicionaisFormatados,
-  quantity,
-  observation,
-});
+      product,
+      adicionais: adicionaisFormatados,
+      quantity,
+      observation,
+    });
 
     onClose();
     onOpenCart();
@@ -156,25 +183,67 @@ export function ProductModal({
         )}
 
         {/* CONTEÚDO */}
-        <div className="flex-1 overflow-y-auto p-4 overscroll-contain touch-pan-y">
+        <div className="flex-1 overflow-y-auto p-4 overscroll-contain touch-pan-y space-y-4">
+          {/* GELATOS: adicionais primeiro */}
+          {isGelato && adicionais.length > 0 && (
+            <OptionGroup
+              title={`Escolha ${MAX_ADICIONAIS} adicionais`}
+              items={adicionais}
+              selected={selectedAdicionais}
+              onToggle={toggleAdicional}
+              min={MIN_ADICIONAIS}
+              max={MAX_ADICIONAIS}
+              required
+            />
+          )}
 
-          <OptionGroup
-            title="Escolha 2 adicionais"
-            items={adicionais}
-            selected={selectedAdicionais}
-            onToggle={toggleAdicional}
-            min={MIN_ADICIONAIS}
-            max={MAX_ADICIONAIS}
-            required
-          />
+          {isGelato && sabores.length > 0 && (
+            <OptionGroup
+              title="Escolha os sabores"
+              items={sabores}
+              selected={selectedSabores}
+              onToggle={toggleSabor}
+              min={1}
+              max={2} 
+              required
+            />
+          )}
 
-          <OptionGroup
-            title="Coberturas"
-            items={coberturas}
-            selected={selectedCoberturas}
-            onToggle={toggleCobertura}
-            highlight
-          />
+          {/* NÃO GELATO (açaí e milkshake continuam iguais) */}
+          {!isGelato && sabores.length > 0 && (
+            <OptionGroup
+              title="Escolha 1 sabor"
+              items={sabores}
+              selected={selectedSabores}
+              onToggle={toggleSabor}
+              min={1}
+              max={1}
+              required
+            />
+          )}
+
+          {!isGelato && adicionais.length > 0 && (
+            <OptionGroup
+              title={`Escolha ${MAX_ADICIONAIS} adicionais`}
+              items={adicionais}
+              selected={selectedAdicionais}
+              onToggle={toggleAdicional}
+              min={MIN_ADICIONAIS}
+              max={MAX_ADICIONAIS}
+              required
+            />
+          )}
+
+          {/* Coberturas continuam para todos */}
+          {coberturas.length > 0 && (
+            <OptionGroup
+              title="Coberturas"
+              items={coberturas}
+              selected={selectedCoberturas}
+              onToggle={toggleCobertura}
+              highlight
+            />
+          )}
 
           <ObservationField value={observation} onChange={setObservation} />
         </div>
