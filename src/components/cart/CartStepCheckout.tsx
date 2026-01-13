@@ -1,11 +1,19 @@
 import { ChevronLeft } from "lucide-react";
 import { DeliveryType } from "./Cart";
 
+interface ClientData {
+  name: string;
+  phone: string;
+  street: string;
+  number: string;
+  complement: string;
+}
+
 interface Props {
   deliveryType: DeliveryType;
   setDeliveryType: (t: DeliveryType) => void;
-  clientData: { name: string; address: string };
-  setClientData: (data: any) => void;
+  clientData: ClientData;
+  setClientData: (data: ClientData) => void;
   onBack: () => void;
   onNext: () => void;
 }
@@ -20,7 +28,16 @@ export function CartStepCheckout({
 }: Props) {
   const isValid =
     clientData.name.trim() &&
-    (deliveryType === "retirada" || clientData.address.trim());
+    (deliveryType === "retirada" ||
+      (clientData.street.trim() && clientData.number.trim()));
+
+  function formatPhone(value: string) {
+    return value
+      .replace(/\D/g, "") // remove tudo que não for número
+      .replace(/^(\d{2})(\d)/g, "($1) $2") // (11) 9
+      .replace(/(\d{5})(\d)/, "$1-$2") // 91234-5678
+      .slice(0, 15); // limita tamanho máximo
+  }
 
   return (
     <>
@@ -65,25 +82,87 @@ export function CartStepCheckout({
             className="w-full p-3 border rounded-lg"
           />
 
+          <input
+            placeholder="Telefone WhatsApp"
+            value={clientData.phone}
+            onChange={(e) =>
+              setClientData({
+                ...clientData,
+                phone: formatPhone(e.target.value),
+              })
+            }
+            inputMode="numeric"
+            className="w-full p-3 border rounded-lg"
+          />
+
           {deliveryType === "entrega" && (
-            <input
-              placeholder="Endereço completo"
-              value={clientData.address}
-              onChange={(e) =>
-                setClientData({ ...clientData, address: e.target.value })
-              }
-              className="w-full p-3 border rounded-lg"
-            />
+            <>
+              <input
+                placeholder="Endereço"
+                value={clientData.street}
+                onChange={(e) =>
+                  setClientData({ ...clientData, street: e.target.value })
+                }
+                className="w-full p-3 border rounded-lg"
+              />
+
+              <input
+                placeholder="Número"
+                value={clientData.number}
+                onChange={(e) =>
+                  setClientData({ ...clientData, number: e.target.value })
+                }
+                className="w-full p-3 border rounded-lg"
+              />
+
+              <input
+                placeholder="Rua, Quadra, Apartamento, etc."
+                value={clientData.complement}
+                onChange={(e) =>
+                  setClientData({ ...clientData, complement: e.target.value })
+                }
+                className="w-full p-3 border rounded-lg"
+              />
+            </>
           )}
         </div>
+        {(clientData.name || clientData.phone) && (
+          <button
+            onClick={() => {
+              localStorage.removeItem("clientData");
+              setClientData({
+                name: "",
+                phone: "",
+                street: "",
+                number: "",
+                complement: "",
+              });
+            }}
+            className="text-xs text-red-500 hover:text-red-600 text-right w-full"
+          >
+            Limpar dados salvos
+          </button>
+        )}
       </div>
-
       {/* Footer */}
-      <div className="p-4 border-t">
+      <div className="p-4 border-t bg-white">
         <button
-          onClick={onNext}
+          onClick={() => {
+            // salva no localStorage
+            localStorage.setItem("clientData", JSON.stringify(clientData));
+            onNext();
+          }}
           disabled={!isValid}
-          className="w-full bg-purple-600 text-white py-3 rounded-lg disabled:bg-gray-300"
+          className="
+    w-full 
+    bg-purple-600 
+    text-white 
+    py-3 
+    rounded-lg 
+    font-semibold
+    disabled:bg-gray-300 
+    disabled:text-gray-500
+  "
         >
           Próximo
         </button>
