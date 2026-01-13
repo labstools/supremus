@@ -5,11 +5,7 @@ interface ObservationFieldProps {
 
 export function ObservationField({ value, onChange }: ObservationFieldProps) {
   return (
-
     <div className="mt-2">
-      <h3 className="font-semibold mb-2">Observações</h3>
-
-    <div>
       <h3 className="font-semibold mb-2">Observações</h3>
 
       <textarea
@@ -17,19 +13,7 @@ export function ObservationField({ value, onChange }: ObservationFieldProps) {
         onChange={(e) => onChange(e.target.value)}
         placeholder="Ex: Sem açúcar, bem gelado..."
         rows={3}
-
-        className="
-          w-full 
-          p-3 
-          rounded-lg 
-          border 
-          resize-none 
-          focus:ring-2 
-          focus:ring-purple-500
-          bg-white
-
-        className="w-full p-3 rounded-lg border resize-none focus:ring-2 focus:ring-purple-500"
-
+        className="w-full p-3 rounded-lg border resize-none focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white"
       />
     </div>
   );

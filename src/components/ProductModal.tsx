@@ -156,9 +156,6 @@ export function ProductModal({
         )}
 
         {/* CONTEÚDO */}
-
-        <div className="flex-1 overflow-y-auto p-4 min-h-0">
-        {/* CONTEÚDO */}
         <div className="flex-1 overflow-y-auto p-4 overscroll-contain touch-pan-y">
 
           <OptionGroup
