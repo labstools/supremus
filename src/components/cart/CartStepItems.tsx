@@ -75,7 +75,7 @@ export function CartStepItems({ onClose, onNext }: Props) {
   {/* Botão voltar para início / continuar comprando */}
   <button
     onClick={onClose}
-    className="w-full border border-purple-600 text-purple-600 py-3 rounded-lg font-medium"
+    className="w-full border border-purple-600 text-purple-600 py-3 rounded-lg font-semibold"
   >
     {items.length === 0 ? "Ir para o início" : "Continuar comprando"}
   </button>
@@ -84,8 +84,17 @@ export function CartStepItems({ onClose, onNext }: Props) {
   <button
     onClick={onNext}
     disabled={items.length === 0}
-    className="w-full bg-purple-600 text-white py-3 rounded-lg disabled:bg-gray-300"
-  >
+    className="
+    w-full 
+    bg-purple-600 
+    text-white 
+    py-3 
+    rounded-lg 
+    font-semibold
+    disabled:bg-gray-300 
+    disabled:text-gray-500
+  "
+        >
     Próximo
   </button>
 </div>
