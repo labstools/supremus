@@ -11,7 +11,7 @@ export function ObservationField({ value, onChange }: ObservationFieldProps) {
       <textarea
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Ex: Sem açúcar, bem gelado..."
+        placeholder="Caso tenha alguma observação, informe aqui."
         rows={3}
         className="w-full p-3 rounded-lg border resize-none focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white"
       />

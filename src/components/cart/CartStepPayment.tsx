@@ -22,14 +22,12 @@ interface Props {
 
 type PaymentMethod = "pix" | "credito" | "debito" | "dinheiro";
 
-export function CartStepPayment({
-  deliveryType,
-  clientData,
-  onBack,
-}: Props) {
+export function CartStepPayment({ deliveryType, clientData, onBack }: Props) {
   const { items, total } = useCart();
 
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | null>(null);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | null>(
+    null
+  );
   const [changeAmount, setChangeAmount] = useState("");
 
   const isValid =
@@ -37,40 +35,73 @@ export function CartStepPayment({
     (paymentMethod !== "dinheiro" || changeAmount.trim() !== "");
 
   const handleSend = () => {
-    if (!isValid) return;
+  if (!isValid) return;
 
-    let msg = `*NOVO PEDIDO*\n\n`;
+  let msg = "";
+  msg += "🛒 *NOVO PEDIDO*\n";
+  msg += "━━━━━━━━━━━━━━\n\n";
 
-    msg += `Nome: ${clientData.name}\n`;
-    msg += `Telefone: ${clientData.phone}\n`;
+  // Cliente
+  msg += `👤 *Cliente:* ${clientData.name}\n`;
+  msg += `📞 *Telefone:* ${clientData.phone}\n\n`;
 
-    if (deliveryType === "entrega") {
-      msg += `Endereço: ${clientData.street}, ${clientData.number}`;
-      if (clientData.complement) msg += ` - ${clientData.complement}`;
-      msg += `\n`;
-    } else {
-      msg += `Retirada no local\n`;
+  // Tipo de pedido
+  if (deliveryType === "entrega") {
+    msg += `📦 *Tipo:* ENTREGA\n`;
+    msg += `📍 *Endereço:* ${clientData.street}, ${clientData.number}`;
+    if (clientData.complement) msg += ` - ${clientData.complement}`;
+    msg += `\n\n`;
+  } else {
+    msg += `📦 *Tipo:* RETIRADA NO LOCAL\n\n`;
+  }
+
+  // Pagamento
+  msg += `💳 *Pagamento:* ${paymentMethod.toUpperCase()}\n`;
+  if (paymentMethod === "dinheiro") {
+    msg += `💵 *Troco para:* R$ ${changeAmount}\n`;
+  }
+
+  msg += "\n━━━━━━━━━━━━━━\n";
+  msg += "🧾 *ITENS DO PEDIDO*\n";
+
+  items.forEach((item) => {
+    msg += `• ${item.quantity}x *${item.product.name}*\n`;
+
+    const adicionais =
+      item.adicionais?.filter((a) =>
+        item.product.adicionais?.includes(a.name)
+      ) || [];
+
+    const coberturas =
+      item.adicionais?.filter((a) =>
+        item.product.coberturas?.includes(a.name)
+      ) || [];
+
+    if (adicionais.length > 0) {
+      msg += `   ➕ *Adicionais:* ${adicionais.map((a) => a.name).join(", ")}\n`;
     }
 
-    msg += `\nPagamento: ${paymentMethod.toUpperCase()}\n`;
-
-    if (paymentMethod === "dinheiro") {
-      msg += `Troco para: R$ ${changeAmount}\n`;
+    if (coberturas.length > 0) {
+      msg += `   🍫 *Coberturas:* ${coberturas.map((a) => a.name).join(", ")}\n\n`;
     }
 
-    msg += `\nItens:\n`;
+    if (item.observation) {
+      msg += `   📝 Observações: ${item.observation}\n`;
+    }
 
-    items.forEach((item) => {
-      msg += `- ${item.quantity}x ${item.product.name}\n`;
-    });
+    msg += "\n";
+  });
 
-    msg += `\nTotal: R$ ${total.toFixed(2).replace(".", ",")}`;
+  msg += "━━━━━━━━━━━━━━\n";
+  msg += `💰 *TOTAL:* R$ ${total.toFixed(2).replace(".", ",")}\n`;
 
-    window.open(
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,
-      "_blank"
-    );
-  };
+
+  window.open(
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,
+    "_blank"
+  );
+};
+
 
   return (
     <>

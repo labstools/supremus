@@ -140,7 +140,7 @@ export function CartStepCheckout({
             }}
             className="text-xs text-red-500 hover:text-red-600 text-right w-full"
           >
-            Limpar dados salvos
+            Limpar dados
           </button>
         )}
       </div>
