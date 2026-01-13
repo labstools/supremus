@@ -85,11 +85,11 @@ export function ProductModal({
     }));
 
     addItem({
-      product,
-      adicionais: adicionaisFormatados,
-      quantity,
-      observation: observation.trim() || undefined,
-    });
+  product,
+  adicionais: adicionaisFormatados,
+  quantity,
+  observation,
+});
 
     onClose();
     onOpenCart();

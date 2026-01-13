@@ -1,10 +1,10 @@
 export const storeConfig = {
   name: "Supremus Açaí",
 
-  // Horário de funcionamento (formato 24h)
+  // Horário de funcionamento (formato HH:mm)
   hours: {
-    open: 10, // 10:00
-    close: 23.50, // 23:30
+    open: "10:00",
+    close: "23:50",
   },
 
   // Dias de funcionamento (0 = domingo, 6 = sábado)
@@ -34,18 +34,32 @@ export const storeConfig = {
 
 
 /* ===============================
-      FUNÇÃO → LOJA ESTÁ ABERTA?
+      FUNÇÕES DE HORÁRIO
    =============================== */
+
+function timeToMinutes(time: string) {
+  const [h, m] = time.split(":").map(Number);
+  return h * 60 + m;
+}
+
 export function isStoreOpen(): boolean {
   const now = new Date();
-  const currentHour = now.getHours();
+  const currentMinutes = now.getHours() * 60 + now.getMinutes();
   const currentDay = now.getDay();
 
   const { hours, workingDays } = storeConfig;
 
+  const openMinutes = timeToMinutes(hours.open);
+  const closeMinutes = timeToMinutes(hours.close);
+
   const isDayOpen = workingDays.includes(currentDay);
+
+  // Suporte a horário normal (ex: 10:00 → 23:50)
+  // e horário que vira madrugada (ex: 18:00 → 02:00)
   const isHourOpen =
-    currentHour >= hours.open && currentHour < hours.close;
+    openMinutes < closeMinutes
+      ? currentMinutes >= openMinutes && currentMinutes < closeMinutes
+      : currentMinutes >= openMinutes || currentMinutes < closeMinutes;
 
   return isDayOpen && isHourOpen;
 }
@@ -57,13 +71,12 @@ export function getStoreStatus(): { isOpen: boolean; message: string } {
   if (isOpen) {
     return {
       isOpen: true,
-      message: `Aberto até às ${hours.close}:00`,
-  
+      message: `Aberto até às ${hours.close}`,
     };
   }
 
   return {
     isOpen: false,
-    message: `Fechado • Abre às ${hours.open}:00`,
+    message: `Fechado • Abre às ${hours.open}`,
   };
 }
