@@ -1,23 +1,61 @@
+import { useState } from "react";
 import { ChevronLeft } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { WHATSAPP_NUMBER } from "@/data/products";
 import { DeliveryType } from "./Cart";
+import { cn } from "@/lib/utils";
+
+interface ClientData {
+  name: string;
+  phone: string;
+  street: string;
+  number: string;
+  complement: string;
+}
 
 interface Props {
   deliveryType: DeliveryType;
-  clientData: { name: string; address: string };
+  clientData: ClientData;
   onBack: () => void;
   onClose: () => void;
 }
 
-export function CartStepPayment({ deliveryType, clientData, onBack }: Props) {
+type PaymentMethod = "pix" | "credito" | "debito" | "dinheiro";
+
+export function CartStepPayment({
+  deliveryType,
+  clientData,
+  onBack,
+}: Props) {
   const { items, total } = useCart();
 
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | null>(null);
+  const [changeAmount, setChangeAmount] = useState("");
+
+  const isValid =
+    paymentMethod &&
+    (paymentMethod !== "dinheiro" || changeAmount.trim() !== "");
+
   const handleSend = () => {
-    let msg = `*Novo pedido*\n\n`;
+    if (!isValid) return;
+
+    let msg = `*NOVO PEDIDO*\n\n`;
+
     msg += `Nome: ${clientData.name}\n`;
+    msg += `Telefone: ${clientData.phone}\n`;
+
     if (deliveryType === "entrega") {
-      msg += `Endereço: ${clientData.address}\n`;
+      msg += `Endereço: ${clientData.street}, ${clientData.number}`;
+      if (clientData.complement) msg += ` - ${clientData.complement}`;
+      msg += `\n`;
+    } else {
+      msg += `Retirada no local\n`;
+    }
+
+    msg += `\nPagamento: ${paymentMethod.toUpperCase()}\n`;
+
+    if (paymentMethod === "dinheiro") {
+      msg += `Troco para: R$ ${changeAmount}\n`;
     }
 
     msg += `\nItens:\n`;
@@ -29,12 +67,14 @@ export function CartStepPayment({ deliveryType, clientData, onBack }: Props) {
     msg += `\nTotal: R$ ${total.toFixed(2).replace(".", ",")}`;
 
     window.open(
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,
+      "_blank"
     );
   };
 
   return (
     <>
+      {/* Header */}
       <div className="flex items-center gap-2 p-4 border-b">
         <button onClick={onBack}>
           <ChevronLeft />
@@ -42,17 +82,70 @@ export function CartStepPayment({ deliveryType, clientData, onBack }: Props) {
         <h2 className="font-bold">Pagamento</h2>
       </div>
 
-      <div className="flex-1 p-4 space-y-3">
-        <p className="font-medium">Pagamento será feito direto no WhatsApp.</p>
-        <p>
-          Total: <strong>R$ {total.toFixed(2).replace(".", ",")}</strong>
-        </p>
+      {/* Conteúdo */}
+      <div className="flex-1 p-4 space-y-6 overflow-y-auto">
+        <div>
+          <p className="font-medium mb-2">Total do pedido</p>
+          <p className="text-xl font-bold text-purple-700">
+            R$ {total.toFixed(2).replace(".", ",")}
+          </p>
+        </div>
+
+        {/* Métodos */}
+        <div>
+          <p className="font-semibold mb-2">Forma de pagamento</p>
+
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              { id: "pix", label: "PIX" },
+              { id: "credito", label: "Crédito" },
+              { id: "debito", label: "Débito" },
+              { id: "dinheiro", label: "Dinheiro" },
+            ].map((opt) => (
+              <button
+                key={opt.id}
+                onClick={() => setPaymentMethod(opt.id as PaymentMethod)}
+                className={cn(
+                  "p-3 rounded-lg border font-medium transition",
+                  paymentMethod === opt.id
+                    ? "border-purple-600 bg-[#F7F2FA] text-purple-700"
+                    : "border-gray-300"
+                )}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Troco */}
+        {paymentMethod === "dinheiro" && (
+          <div>
+            <label className="block text-sm font-medium mb-1">
+              Troco para quanto?
+            </label>
+            <input
+              type="number"
+              placeholder="Ex: 50"
+              value={changeAmount}
+              onChange={(e) => setChangeAmount(e.target.value)}
+              className="w-full p-3 border rounded-lg"
+            />
+          </div>
+        )}
       </div>
 
-      <div className="p-4 border-t">
+      {/* Footer */}
+      <div className="p-4 border-t bg-white">
         <button
           onClick={handleSend}
-          className="w-full bg-green-600 text-white py-3 rounded-lg"
+          disabled={!isValid}
+          className={cn(
+            "w-full py-3 rounded-lg font-semibold transition",
+            isValid
+              ? "bg-green-600 text-white hover:bg-green-700"
+              : "bg-gray-300 text-gray-500"
+          )}
         >
           Finalizar pedido no WhatsApp
         </button>

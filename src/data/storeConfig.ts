@@ -4,7 +4,7 @@ export const storeConfig = {
   // Horário de funcionamento (formato 24h)
   hours: {
     open: 10, // 10:00
-    close: 22, // 22:00
+    close: 23.50, // 23:30
   },
 
   // Dias de funcionamento (0 = domingo, 6 = sábado)

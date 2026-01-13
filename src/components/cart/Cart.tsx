@@ -9,6 +9,14 @@ interface CartProps {
   onClose: () => void;
 }
 
+export interface ClientData {
+  name: string;
+  phone: string;
+  street: string;
+  number: string;
+  complement: string;
+}
+
 export type DeliveryType = "entrega" | "retirada";
 
 export function Cart({ isOpen, onClose }: CartProps) {
@@ -18,9 +26,17 @@ export function Cart({ isOpen, onClose }: CartProps) {
 
   const [deliveryType, setDeliveryType] = useState<DeliveryType>("entrega");
 
-  const [clientData, setClientData] = useState({
-    name: "",
-    address: "",
+  const [clientData, setClientData] = useState(() => {
+    const saved = localStorage.getItem("clientData");
+    return saved
+      ? JSON.parse(saved)
+      : {
+          name: "",
+          phone: "",
+          street: "",
+          number: "",
+          complement: "",
+        };
   });
 
   if (!isOpen) return null;
@@ -28,12 +44,8 @@ export function Cart({ isOpen, onClose }: CartProps) {
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex justify-center">
       <div className="bg-white w-full max-w-lg h-[100dvh] flex flex-col">
-
         {step === 1 && (
-          <CartStepItems
-            onClose={onClose}
-            onNext={() => setStep(2)}
-          />
+          <CartStepItems onClose={onClose} onNext={() => setStep(2)} />
         )}
 
         {step === 2 && (
@@ -55,7 +67,6 @@ export function Cart({ isOpen, onClose }: CartProps) {
             onClose={onClose}
           />
         )}
-
       </div>
     </div>
   );
