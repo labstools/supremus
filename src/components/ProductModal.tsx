@@ -135,7 +135,12 @@ export function ProductModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur supports-[backdrop-filter]:backdrop-blur-sm flex items-end sm:items-center sm:justify-center min-h-[100dvh]">
+    <div
+      className="fixed inset-0 z-50 bg-black/40 backdrop-blur supports-[backdrop-filter]:backdrop-blur-sm 
+  flex items-end sm:items-center sm:justify-center 
+  min-h-[100dvh] 
+  overscroll-none touch-none"
+    >
       <div
         className="
     bg-white 
@@ -198,7 +203,7 @@ export function ProductModal({
         )}
 
         {/* CONTEÚDO */}
-        <div className="flex-1 overflow-y-auto p-4 overscroll-contain touch-pan-y space-y-4">
+        <div className="flex-1 overflow-y-auto p-4 overscroll-none space-y-4">
           {/* GELATOS: adicionais primeiro */}
           {isGelato && adicionais.length > 0 && (
             <OptionGroup
