@@ -5,7 +5,7 @@ import { HeroBanner } from '@/components/HeroBanner';
 import { CategoryTabs } from '@/components/CategoryTabs';
 import { ProductList } from '@/components/ProductList';
 import { ProductModal } from '@/components/ProductModal';
-import { Cart } from '@/components/Cart';
+import { Cart } from '@/components/cart/Cart';
 import { Footer } from '@/components/Footer';
 import { Product } from '@/data/products';
 
