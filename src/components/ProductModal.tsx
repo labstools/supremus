@@ -30,8 +30,8 @@ export function ProductModal({
 
   const storeStatus = getStoreStatus();
 
-  const MIN_ADICIONAIS = 1;
-  const MAX_ADICIONAIS = 2;
+  const MIN_ADICIONAIS = product.regras?.adicionais?.min ?? 0;
+  const MAX_ADICIONAIS = product.regras?.adicionais?.max ?? Infinity;
 
   const adicionais = product.adicionais ?? [];
   const sabores = product.sabores ?? [];
@@ -64,8 +64,8 @@ export function ProductModal({
     );
   };
 
-  const MIN_SABORES = 1;
-  const MAX_SABORES = isGelato ? 2 : 1;
+  const MIN_SABORES = product.regras?.sabores?.min ?? 0;
+  const MAX_SABORES = product.regras?.sabores?.max ?? Infinity;
 
   const toggleSabor = (item: string) => {
     setSelectedSabores((prev) => {
@@ -224,8 +224,8 @@ export function ProductModal({
               items={sabores}
               selected={selectedSabores}
               onToggle={toggleSabor}
-              min={1}
-              max={2}
+              min={MIN_SABORES}
+              max={MAX_SABORES}
               required
               highlight
             />

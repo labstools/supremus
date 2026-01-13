@@ -26,47 +26,21 @@ export interface Product {
   adicionais?: string[];
   sabores?: string[];
   coberturas?: string[];
+
+  regras?: {
+    adicionais?: { min: number; max: number };
+    sabores?: { min: number; max: number };
+  };
 }
 
 export type OptionType = "sabor" | "adicional" | "cobertura";
-
-export interface Adicional {
-  id: string;
-  name: string;
-  price: number;
-  type: OptionType;
-  required?: boolean;
-}
-
-
-export interface ProductOptionGroup {
-  id: string;
-  title: string;
-  required: boolean;
-  min: number;
-  max: number;
-  items: Adicional[];
-}
-
-export interface Product {
-  id: string;
-  name: string;
-  category: string;
-  size: string;
-  price: number;
-  description?: string;
-  image?: string;
-
-  adicionais?: string[];
-  sabores?: string[];
-  coberturas?: string[];
-}
 
 export const categories = [
   { id: "acai", name: "Açaí", icon: "" },
   { id: "milkshake", name: "Milkshake", icon: "" },
   { id: "gelatos", name: "Gelatos", icon: "" },
 ];
+
 
 export const products: Product[] = [
   // Categoria açaí
@@ -76,6 +50,8 @@ export const products: Product[] = [
     category: "acai",
     size: "300ml",
     price: 12.1,
+    regras: { adicionais: { min: 1, max: 2 } },
+    
     description:
       "Açaí super cremoso de 300ml com direito a cobertura e 2 adicionais!",
     image: acai300ml,
@@ -139,6 +115,7 @@ export const products: Product[] = [
     category: "acai",
     size: "400ml",
     price: 15.2,
+    regras: { adicionais: { min: 1, max: 3 } },
     description:
       "Açaí super cremoso de 400ml com direito a cobertura e 3 adicionais!",
     image: acai400ml,
@@ -201,6 +178,7 @@ export const products: Product[] = [
     category: "acai",
     size: "500ml",
     price: 19,
+     regras: { adicionais: { min: 1, max: 4 } },
     description:
       "Açaí super cremoso de 500ml com direito a cobertura e 4 adicionais!",
     image: acai500ml,
@@ -263,6 +241,7 @@ export const products: Product[] = [
     category: "acai",
     size: "600ml",
     price: 23.4,
+    regras: { adicionais: { min: 1, max: 5 } },
     description:
       "Açaí super cremoso de 600ml com direito a cobertura e 5 adicionais!",
     image: acai600ml,
@@ -325,6 +304,7 @@ export const products: Product[] = [
     category: "acai",
     size: "700ml",
     price: 28,
+    regras: { adicionais: { min: 1, max: 6 } },
     description:
       "Açaí super cremoso de 700ml com direito a cobertura e 6 adicionais!",
     image: acai700ml,
@@ -387,6 +367,7 @@ export const products: Product[] = [
     category: "acai",
     size: "1L",
     price: 42,
+    regras: { adicionais: { min: 1, max: 7 } },
     description:
       "Açaí super cremoso de 1 litro com direito a cobertura e 7 adicionais!",
     image: acai1000ml,
@@ -530,6 +511,10 @@ export const products: Product[] = [
     category: "gelatos",
     size: "200g",
     price: 11,
+     regras: {
+      sabores: { min: 1, max: 2 },
+      adicionais: { min: 1, max: 2 },
+    },
     description:
       "Gelato saboroso de 200g com direito a 2 sabores + 2 adicionais.",
     image: gelato200ml,
@@ -610,6 +595,10 @@ export const products: Product[] = [
     category: "gelatos",
     size: "300g",
     price: 14.9,
+     regras: {
+      sabores: { min: 1, max: 3 },
+      adicionais: { min: 1, max: 3 },
+    },
     description:
       "Gelato saboroso de 300g com direito a 3 sabores + 3 adicionais.",
     image: gelato300ml,
@@ -690,6 +679,10 @@ export const products: Product[] = [
     category: "gelatos",
     size: "400g",
     price: 18.9,
+     regras: {
+      sabores: { min: 1, max: 3 },
+      adicionais: { min: 1, max: 3 },
+    },
     description:
       "Gelato saboroso de 400g com direito a 3 sabores + 3 adicionais.",
     image: gelato400ml,
@@ -770,6 +763,10 @@ export const products: Product[] = [
     category: "gelatos",
     size: "500g",
     price: 23.9,
+      regras: {
+      sabores: { min: 1, max: 4 },
+      adicionais: { min: 1, max: 4 },
+    },
     description:
       "Gelato saboroso de 500g com direito a 4 sabores + 4 adicionais.",
     image: gelato500ml,
@@ -850,6 +847,10 @@ export const products: Product[] = [
     category: "gelatos",
     size: "600g",
     price: 28.5,
+     regras: {
+      sabores: { min: 1, max: 4 },
+      adicionais: { min: 1, max: 5 },
+    },
     description:
       "Gelato saboroso de 600g com direito a 4 sabores + 5 adicionais.",
     image: gelato600ml,
@@ -930,6 +931,10 @@ export const products: Product[] = [
     category: "gelatos",
     size: "900g",
     price: 41.1,
+    regras: {
+      sabores: { min: 1, max: 4 },
+      adicionais: { min: 1, max: 6 },
+    },
     description:
       "Gelato saboroso de 900g com direito a 4 sabores + 6 adicionais.",
     image: gelato900ml,
