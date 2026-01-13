@@ -3,8 +3,8 @@ export const storeConfig = {
 
   // Horário de funcionamento (formato HH:mm)
   hours: {
-    open: "10:00",
-    close: "23:50",
+    open: "18:00",
+    close: "23:00",
   },
 
   // Dias de funcionamento (0 = domingo, 6 = sábado)
@@ -22,7 +22,7 @@ export const storeConfig = {
 
   // Contatos
   contact: {
-    whatsapp: "85921918622",
+    whatsapp: "5585986078964",
     instagram: "@supremusacaioficial",
     googleReview: "https://share.google/VUPOy7tscOyhKmsiQ",
   },
