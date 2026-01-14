@@ -3,7 +3,7 @@ export const storeConfig = {
 
   // Horário de funcionamento (formato HH:mm)
   hours: {
-    open: "18:00",
+    open: "10:00",
     close: "23:00",
   },
 
