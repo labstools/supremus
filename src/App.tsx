@@ -17,7 +17,7 @@ const App = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setBooting(false);
-    }, 500); // tempo ideal: 400–700ms
+    }, 200); // tempo ideal: 400–700ms
 
     return () => clearTimeout(timer);
   }, []);
