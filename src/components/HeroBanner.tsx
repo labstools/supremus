@@ -13,11 +13,11 @@ export function HeroBanner() {
             <p className="text-sm opacity-90 mt-4">Peça já o seu açaí com</p>
 
             <h1 className="text-5xl font-extrabold leading-tight">
-              FRETE <br /> GRÁTIS!
+             FRETE <br /> GRÁTIS <br/>NA REGIÃO
             </h1>
 
             <p className="mt-3 text-sm bg-green-600 text-white px-5 py-2 rounded-full inline-block shadow-md text-center">
-              PARA PEDIDOS <br /> ACIMA DE R$14,00
+             Consulte a disponibilidade 
             </p>
 
             <div className="flex items-center gap-3 mt-5 text-xs">
@@ -70,15 +70,15 @@ export function HeroBanner() {
         <div className="mt-10 absolute inset-0 px-6 py-12 flex flex-col justify-start z-30">
           <p className="text-sm opacity-90">Peça já o seu açaí com</p>
 
-          <h1 className="text-4xl font-extrabold leading-tight drop-shadow-md">
-            FRETE <br /> GRÁTIS!
+          <h1 className="text-3xl font-extrabold leading-tight drop-shadow-md">
+           FRETE <br /> GRÁTIS <br/>NA REGIÃO
           </h1>
 
           <p className="mt-2 text-sm bg-green-500 text-white px-3 py-1 rounded-md inline-block w-fit shadow-sm">
-            PARA PEDIDOS <br /> ACIMA DE R$14,00
+            Consulte a <br/> disponibilidade 
           </p>
 
-          <div className="flex items-center gap-2 mt-20 text-[10px]">
+          <div className="flex items-center gap-2 mt-16 text-[10px]">
             <span
               className={`flex items-center gap-1 px-2.5 py-1 rounded-full font-medium ${
                 isOpen
