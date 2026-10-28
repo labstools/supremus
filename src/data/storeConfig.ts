@@ -1,5 +1,5 @@
 export const storeConfig = {
-  name: "Supremus Açaí",
+  name: "Opa Açaí",
 
   // Horário de funcionamento (formato HH:mm)
   hours: {
