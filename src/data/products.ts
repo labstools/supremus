@@ -437,7 +437,7 @@ export const products: Product[] = [
     name: "Milkshake 300ml",
     category: "milkshake",
     size: "300ml",
-    price: 13,
+    price: 14,
     description: "Milkshake mega cremoso de 300ml.",
     image: mlk3,
     sabores: [
@@ -463,7 +463,7 @@ export const products: Product[] = [
     name: "Milkshake 400ml",
     category: "milkshake",
     size: "400ml",
-    price: 15,
+    price: 16,
     description: "Milkshake mega cremoso de 400ml.",
     image: mlk4,
     sabores: [
@@ -489,7 +489,7 @@ export const products: Product[] = [
     name: "Milkshake 500ml",
     category: "milkshake",
     size: "500ml",
-    price: 17,
+    price: 18,
     description: "Milkshake mega cremoso de 500ml.",
     image: mlk5,
     sabores: [

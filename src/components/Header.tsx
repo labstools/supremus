@@ -33,7 +33,7 @@ export function Header({ onCartClick }: HeaderProps) {
             src="/acai.png"
             alt="Supremus Açaí"
             className={`
-              h-24 w-25 rounded-full transition-all duration-600
+              h-20 w-20 rounded-full transition-all duration-600
               ${showImage ? "opacity-100 scale-100 mt-10" : "opacity-0 scale-75 mt-0"}
             `}
           />

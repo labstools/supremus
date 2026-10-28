@@ -3,8 +3,8 @@ export const storeConfig = {
 
   // Horário de funcionamento (formato HH:mm)
   hours: {
-    open: "18:00",
-    close: "23:00",
+    open: "16:00",
+    close: "22:00",
   },
 
   // Dias de funcionamento (0 = domingo, 6 = sábado)
@@ -12,18 +12,19 @@ export const storeConfig = {
 
   // Localização
   location: {
-    address: "Av. Principal, 151",
-    city: "Itaitinga - CE",
-    cep: "61880-000",
+    address: "Rua São Thomás de Aquino, 965 - Passaré",
+    city: "Passaré, Fortaleza - CE",
+    cep: "",
 
     googleMapsEmbed:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248.78976479457353!2d-38.53681750126409!3d-3.8878993822904975!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7c751255b6912d3%3A0x94102c75b2311bdf!2sAv.%20Principal%2C%20151%2C%20Itaitinga%20-%20CE%2C%2061880-000!5e0!3m2!1spt-PT!2sbr!4v1765489481660!5m2!1spt-PT!2sbr",
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3980.9813242035125!2d-38.531949023977745!3d-3.8141133436163446!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7c74e4af6e7f687%3A0x2710ede2ab6f5d46!2sR.%20S%C3%A1o%20Tomaz%20de%20Aquino%2C%20965%20-%20Passar%C3%A9%2C%20Fortaleza%20-%20CE%2C%2060862-080!5e0!3m2!1spt-PT!2sbr!4v1793196249961!5m2!1spt-PT!2sbr",
   },
 
   // Contatos
   contact: {
-    whatsapp: "5585986078964",
-    instagram: "@supremusacaioficial",
+    whatsapp: "5585982139596",
+    instagram: "@opaacaipassare",
+    phone: "(85) 9 8213-9596",
     googleReview: "https://share.google/VUPOy7tscOyhKmsiQ",
   },
 

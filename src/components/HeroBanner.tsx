@@ -10,17 +10,16 @@ export function HeroBanner() {
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-2 gap-6 items-center">
           {/* Texto */}
           <div>
-            <p className="text-sm opacity-90 mt-4">Peça já o seu açaí com</p>
-
-            <h1 className="text-5xl font-extrabold leading-tight">
-             FRETE <br /> GRÁTIS <br/>NA REGIÃO
+            <h1 className="text-5xl font-extrabold leading-tight mt-4 whitespace-nowrap">
+              O sabor que você ama,<br />
+              <span className="text-[#a3e635]">no conforto da sua casa!</span>
             </h1>
 
-            <p className="mt-3 text-sm bg-green-600 text-white px-5 py-2 rounded-full inline-block shadow-md text-center">
-             Consulte a disponibilidade 
+            <p className="mt-4 text-base font-semibold text-white/90 leading-relaxed">
+              Açaí, sorvetes, milk-shakes e muito mais,<br />pertinho de você.
             </p>
 
-            <div className="flex items-center gap-3 mt-5 text-xs">
+            <div className="flex items-center gap-3 mt-6 text-xs">
               <span
                 className={`flex items-center gap-1 px-3 py-1.5 rounded-full font-medium ${
                   isOpen
@@ -30,7 +29,6 @@ export function HeroBanner() {
               >
                 {isOpen ? "🟢" : "🔴"} {message}
               </span>
-
             </div>
           </div>
 
@@ -67,20 +65,19 @@ export function HeroBanner() {
         />
 
         {/* Conteúdo sobreposto */}
-        <div className="mt-10 absolute inset-0 px-6 py-12 flex flex-col justify-start z-30">
-          <p className="text-sm opacity-90">Peça já o seu açaí com</p>
-
-          <h1 className="text-3xl font-extrabold leading-tight drop-shadow-md">
-           FRETE <br /> GRÁTIS <br/>NA REGIÃO
+        <div className="mt-10 absolute inset-0 px-3 py-10 flex flex-col justify-start z-30">
+          <h1 className="text-[26px] font-extrabold leading-tight drop-shadow-md whitespace-nowrap">
+            O sabor que você ama,<br />
+            <span className="text-[#a3e635]">no conforto da sua casa!</span>
           </h1>
 
-          <p className="mt-2 text-sm bg-green-500 text-white px-3 py-1 rounded-md inline-block w-fit shadow-sm">
-            Consulte a <br/> disponibilidade 
+          <p className="mt-3 text-xs font-semibold text-white leading-relaxed drop-shadow-lg max-w-[200px] [text-shadow:0_1px_6px_rgba(0,0,0,0.6)]">
+            Açaí, sorvetes, milk-shakes<br />e muito mais, pertinho de você.
           </p>
 
-          <div className="flex items-center gap-2 mt-16 text-[10px]">
+          <div className="flex items-center gap-2 mt-auto mb-4 text-[8px]">
             <span
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-full font-medium ${
+              className={`flex items-center gap-1 px-2 py-0.5 rounded-full font-medium ${
                 isOpen
                   ? "bg-green-500/20 text-green-100"
                   : "bg-red-500/20 text-red-100"

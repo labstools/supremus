@@ -35,8 +35,6 @@ export function Footer() {
           <p className="font-semibold text-foreground">Localização:</p>
           <p className="text-sm text-muted-foreground">
             {location.address}
-            <br />
-            {location.city} – {location.cep}
           </p>
         </div>
         {/* WhatsApp */}
