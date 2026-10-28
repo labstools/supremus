@@ -30,7 +30,7 @@ export const storeConfig = {
 
   // Direitos autorais
   copyright:
-    "©Supremus Açaí Oficial | Todos os direitos reservados.",
+    "© Opa Açaí | Todos os direitos reservados.",
 };
 
 
