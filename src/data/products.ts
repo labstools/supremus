@@ -1010,4 +1010,4 @@ export const products: Product[] = [
   },
 ];
 
-export const WHATSAPP_NUMBER = "5585986078964";
+export const WHATSAPP_NUMBER = "5585982139596";
