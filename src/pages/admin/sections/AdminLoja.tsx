@@ -83,30 +83,16 @@ export function AdminLoja() {
           />
         </div>
         {/* Preview */}
-        <div className="mt-3 overflow-hidden rounded-xl" style={{ height: 110 }}>
-          <div
-            className="bg-gradient-to-br from-purple-700 to-purple-500 rounded-b-[40px] overflow-hidden"
-            style={{ transform: "scale(0.55)", transformOrigin: "top left", width: "182%", paddingTop: 24, paddingBottom: 40 }}
-          >
-            <div className="px-6 grid grid-cols-2 gap-6 items-center">
-              <div>
-                <h1 className="text-5xl font-extrabold leading-tight whitespace-nowrap">
-                  <span style={{ color: form.bannerTitleColor || "#ffffff" }}>
-                    {form.bannerTitle || <span className="text-white opacity-40">Título linha 1</span>}
-                  </span><br />
-                  <span style={{ color: form.bannerTitleHighlightColor || "#a3e635" }}>
-                    {form.bannerTitleHighlight || <span className="text-white opacity-40">Título linha 2</span>}
-                  </span>
-                </h1>
-                <p className="mt-4 text-base font-semibold leading-relaxed" style={{ color: form.bannerSubtitleColor || "#ffffffcc" }}>
-                  {form.bannerSubtitle || <span className="text-white opacity-40">Subtítulo</span>}
-                </p>
-              </div>
-              <div className="flex justify-end">
-                <img src="/acai-banner.png" alt="" className="w-[380px] drop-shadow-xl translate-y-4" onError={(e) => (e.currentTarget.style.display = "none")} />
-              </div>
-            </div>
-          </div>
+        <div className="mt-3 rounded-xl bg-gradient-to-br from-purple-700 to-purple-500 px-5 py-4">
+          <p className="text-xl font-extrabold leading-tight" style={{ color: form.bannerTitleColor }}>
+            {form.bannerTitle || <span className="opacity-40 text-white">Título linha 1</span>}
+          </p>
+          <p className="text-xl font-extrabold leading-tight" style={{ color: form.bannerTitleHighlightColor }}>
+            {form.bannerTitleHighlight || <span className="opacity-40 text-white">Título linha 2</span>}
+          </p>
+          <p className="mt-2 text-xs font-semibold leading-relaxed" style={{ color: form.bannerSubtitleColor }}>
+            {form.bannerSubtitle || <span className="opacity-40 text-white">Subtítulo</span>}
+          </p>
         </div>
       </div>
 
@@ -243,11 +229,11 @@ function BannerField({ label, value, color, onChangeText, onChangeColor, placeho
           value={value}
           onChange={(e) => onChangeText(e.target.value)}
           placeholder={placeholder}
-          className="flex-1 border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-400"
+          className="min-w-0 flex-1 border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-400"
         />
-        <label className="relative flex items-center cursor-pointer" title="Cor do texto">
+        <label className="relative flex-shrink-0 flex items-center cursor-pointer" title="Cor do texto">
           <span
-            className="w-9 h-9 rounded-lg border border-gray-300 dark:border-gray-600 shadow-sm flex-shrink-0"
+            className="w-9 h-9 rounded-lg border border-gray-300 dark:border-gray-600 shadow-sm block"
             style={{ backgroundColor: color }}
           />
           <input
