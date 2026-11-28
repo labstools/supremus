@@ -57,9 +57,21 @@ export function AdminLoja() {
       <div>
         <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Texto do banner</label>
         <div className="mt-2 space-y-2">
-          <Field label="Linha 1 (branca)" value={form.bannerTitle} onChange={(v) => field("bannerTitle", v)} placeholder="O sabor que você ama," />
-          <Field label="Linha 2 (verde destacada)" value={form.bannerTitleHighlight} onChange={(v) => field("bannerTitleHighlight", v)} placeholder="no conforto da sua casa!" />
+          <Field label="Título — linha 1" value={form.bannerTitle} onChange={(v) => field("bannerTitle", v)} placeholder="O sabor que você ama," />
+          <Field label="Título — linha 2" value={form.bannerTitleHighlight} onChange={(v) => field("bannerTitleHighlight", v)} placeholder="no conforto da sua casa!" />
           <Field label="Subtítulo" value={form.bannerSubtitle} onChange={(v) => field("bannerSubtitle", v)} placeholder="Açaí, sorvetes, milk-shakes e muito mais, pertinho de você." />
+        </div>
+        {/* Preview */}
+        <div className="mt-3 rounded-xl bg-gradient-to-br from-purple-700 to-purple-500 px-5 py-4">
+          <p className="text-xl font-extrabold text-white leading-tight">
+            {form.bannerTitle || <span className="opacity-40">Título linha 1</span>}
+          </p>
+          <p className="text-xl font-extrabold text-[#a3e635] leading-tight">
+            {form.bannerTitleHighlight || <span className="text-white opacity-40">Título linha 2</span>}
+          </p>
+          <p className="mt-2 text-xs font-semibold text-white/80 leading-relaxed">
+            {form.bannerSubtitle || <span className="opacity-40">Subtítulo</span>}
+          </p>
         </div>
       </div>
 
