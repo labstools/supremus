@@ -87,7 +87,6 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
     if (!confirm("Importar dados de exemplo do cardápio atual para o Firebase? Isso NÃO apaga dados existentes.")) return;
     setSeeding(true);
     try {
-      // Seed store config
       await setDoc(doc(db, "config", "store"), {
         name: storeConfig.name,
         whatsapp: storeConfig.contact.whatsapp,
@@ -102,35 +101,19 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
         googleReview: storeConfig.contact.googleReview,
         copyright: storeConfig.copyright,
       });
-
-      // Seed categories
       for (let i = 0; i < staticCategories.length; i++) {
         const cat = staticCategories[i];
-        await setDoc(doc(collection(db, "categories"), cat.id), {
-          name: cat.name,
-          icon: cat.icon,
-          order: i,
-        });
+        await setDoc(doc(collection(db, "categories"), cat.id), { name: cat.name, icon: cat.icon, order: i });
       }
-
-      // Seed products
       for (let i = 0; i < staticProducts.length; i++) {
         const p = staticProducts[i];
         await setDoc(doc(db, "products", p.id), {
-          name: p.name,
-          category: p.category,
-          size: p.size,
-          price: p.price,
-          description: p.description ?? "",
-          imageUrl: "",
-          adicionais: p.adicionais ?? [],
-          sabores: p.sabores ?? [],
-          coberturas: p.coberturas ?? [],
-          regras: p.regras ?? {},
-          order: i,
+          name: p.name, category: p.category, size: p.size, price: p.price,
+          description: p.description ?? "", imageUrl: "",
+          adicionais: p.adicionais ?? [], sabores: p.sabores ?? [],
+          coberturas: p.coberturas ?? [], regras: p.regras ?? {}, order: i,
         });
       }
-
       toast.success("Dados importados com sucesso!");
     } catch (e) {
       console.error(e);
@@ -155,11 +138,12 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
             <span className="text-lg font-bold text-gray-900">Painel Admin</span>
           </div>
           <div className="flex items-center gap-2">
+            {/* botão oculto — usar só para seed inicial do Firebase */}
             <button
               onClick={seedData}
               disabled={seeding}
-              title="Importar dados iniciais"
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs border rounded-lg text-gray-600 hover:bg-gray-50 disabled:opacity-50 transition"
+              title="Importar dados iniciais para o Firebase (usar apenas uma vez)"
+              className="hidden items-center gap-1.5 px-3 py-1.5 text-xs border rounded-lg text-gray-600 hover:bg-gray-50 disabled:opacity-50 transition"
             >
               {seeding ? <Loader2 className="w-3 h-3 animate-spin" /> : <Download className="w-3 h-3" />}
               {seeding ? "Importando..." : "Importar dados"}
