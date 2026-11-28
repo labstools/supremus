@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ShoppingBag } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
+import { useStoreData } from '@/context/StoreDataContext';
 
 interface HeaderProps {
   onCartClick: () => void;
@@ -8,7 +9,9 @@ interface HeaderProps {
 
 export function Header({ onCartClick }: HeaderProps) {
   const { items } = useCart();
+  const { config } = useStoreData();
   const itemCount = items.length;
+  const logoSrc = config.logoUrl || "/acai.png";
 
   const [showImage, setShowImage] = useState(true);
 
@@ -30,8 +33,8 @@ export function Header({ onCartClick }: HeaderProps) {
         {/* IMAGEM COM ANIMAÇÃO */}
         <div className="flex items-center gap-2">
           <img
-            src="/acai.png"
-            alt="Supremus Açaí"
+            src={logoSrc}
+            alt={config.name}
             className={`
               h-20 w-20 rounded-full transition-all duration-600
               ${showImage ? "opacity-100 scale-100 mt-10" : "opacity-0 scale-75 mt-0"}

@@ -1,16 +1,14 @@
 import {
-  MapPin,
   Instagram,
-  Star,
-  Phone,
   MessageCircle,
-  Send,
-  PhoneCall,
 } from "lucide-react";
-import { storeConfig } from "@/data/storeConfig";
+import { useStoreData } from "@/context/StoreDataContext";
 
 export function Footer() {
-  const { location, contact, copyright } = storeConfig;
+  const { config } = useStoreData();
+  const location = { address: config.address, googleMapsEmbed: config.googleMapsEmbed };
+  const contact = { whatsapp: config.whatsapp, instagram: config.instagram };
+  const { copyright } = config;
 
   return (
     <footer className="bg-card border-t border-border mt-8 py-8 px-4">

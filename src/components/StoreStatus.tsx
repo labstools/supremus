@@ -1,9 +1,9 @@
 import { Clock } from 'lucide-react';
-import { getStoreStatus } from '@/data/storeConfig';
+import { useStoreData } from '@/context/StoreDataContext';
 import { cn } from '@/lib/utils';
 
 export function StoreStatus() {
-  const { isOpen, message } = getStoreStatus();
+  const { isOpen, storeStatusMessage: message } = useStoreData();
   
   return (
     <div className="flex items-center gap-2 text-sm">
