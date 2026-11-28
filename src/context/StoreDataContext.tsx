@@ -118,6 +118,7 @@ export function StoreDataProvider({ children }: { children: React.ReactNode }) {
                 image: data.imageUrl || staticProduct?.image,
               } as Product;
             })
+            .filter((p) => (p as any).active !== false)
             .sort((a, b) => ((a as any).order ?? 0) - ((b as any).order ?? 0));
           setProducts(fetched);
         }
