@@ -1,9 +1,11 @@
-import { useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import { doc, setDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+import { uploadImage } from "@/lib/cloudinary";
+import { ImageCropModal } from "@/components/admin/ImageCropModal";
 import { useStoreData, StoreConfig } from "@/context/StoreDataContext";
 import { toast } from "sonner";
-import { Loader2, Check } from "lucide-react";
+import { ImagePlus, Loader2, Check } from "lucide-react";
 
 const DAYS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
@@ -13,6 +15,12 @@ export function AdminLoja() {
   const [original, setOriginal] = useState<StoreConfig>(config);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [uploadingLogo, setUploadingLogo] = useState(false);
+  const [uploadingBanner, setUploadingBanner] = useState<"mobile" | null>(null);
+  const [cropFile, setCropFile] = useState<File | null>(null);
+  const [cropTarget, setCropTarget] = useState<"logo" | "mobile">("logo");
+  const logoInputRef = useRef<HTMLInputElement>(null);
+  const bannerMobileRef = useRef<HTMLInputElement>(null);
 
   const isDirty = JSON.stringify(form) !== JSON.stringify(original);
 
@@ -36,6 +44,39 @@ export function AdminLoja() {
     }));
   }
 
+  async function uploadLogo(file: File) {
+    setUploadingLogo(true);
+    try {
+      const url = await uploadImage(file);
+      const updated = { ...form, logoUrl: url };
+      setForm(updated);
+      await setDoc(doc(db, "config", "store"), updated);
+      setOriginal(updated);
+      toast.success("Logo atualizada!");
+    } catch (e: any) {
+      toast.error(e?.message ?? "Erro ao enviar logo");
+    } finally {
+      setUploadingLogo(false);
+    }
+  }
+
+  async function uploadBannerImage(file: File, target: "mobile") {
+    setUploadingBanner(target);
+    try {
+      const url = await uploadImage(file);
+      const key = target === "desktop" ? "bannerImageUrl" : "bannerMobileUrl";
+      const updated = { ...form, [key]: url };
+      setForm(updated);
+      await setDoc(doc(db, "config", "store"), updated);
+      setOriginal(updated);
+      toast.success("Imagem do banner atualizada!");
+    } catch (e: any) {
+      toast.error(e?.message ?? "Erro ao enviar imagem");
+    } finally {
+      setUploadingBanner(null);
+    }
+  }
+
   async function save() {
     setSaving(true);
     try {
@@ -53,7 +94,101 @@ export function AdminLoja() {
 
   return (
     <div className="space-y-6">
+      {/* Logo */}
+      <div>
+        <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Logo da loja</label>
+        <div className="mt-2 flex items-center gap-3">
+          <div
+            className="w-16 h-16 rounded-xl border dark:border-gray-700 overflow-hidden bg-gray-100 dark:bg-gray-800 flex items-center justify-center shrink-0 cursor-pointer"
+            onClick={() => logoInputRef.current?.click()}
+          >
+            {form.logoUrl ? (
+              <img src={form.logoUrl} alt="Logo" className="w-full h-full object-contain p-1" />
+            ) : (
+              <ImagePlus className="w-5 h-5 text-gray-400" />
+            )}
+          </div>
+          <button
+            type="button"
+            disabled={uploadingLogo}
+            onClick={() => logoInputRef.current?.click()}
+            className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition ${
+              uploadingLogo
+                ? "bg-gray-100 dark:bg-gray-800 text-gray-400 cursor-not-allowed"
+                : "bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 hover:bg-purple-100 dark:hover:bg-purple-900/40"
+            }`}
+          >
+            {uploadingLogo ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImagePlus className="w-4 h-4" />}
+            {uploadingLogo ? "Enviando..." : form.logoUrl ? "Trocar logo" : "Enviar logo"}
+          </button>
+          <input ref={logoInputRef} type="file" accept="image/*" className="hidden"
+            onChange={(e) => { const f = e.target.files?.[0]; if (f) { setCropTarget("logo"); setCropFile(f); } e.target.value = ""; }} />
+        </div>
+      </div>
+
       {/* Banner */}
+      <div>
+        <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Imagem do banner</label>
+        <div className="mt-2">
+          <div className="flex flex-col gap-2">
+            <div className="w-full h-24 rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-700 flex items-center justify-center cursor-pointer"
+              onClick={() => bannerMobileRef.current?.click()}>
+              {form.bannerMobileUrl
+                ? <img src={form.bannerMobileUrl} alt="" className="w-full h-full object-cover" />
+                : <ImagePlus className="w-6 h-6 text-gray-400" />}
+            </div>
+            <button type="button" disabled={uploadingBanner === "mobile"}
+              onClick={() => bannerMobileRef.current?.click()}
+              className={`flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition ${uploadingBanner === "mobile" ? "bg-gray-100 dark:bg-gray-800 text-gray-400 cursor-not-allowed" : "bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 hover:bg-purple-100"}`}>
+              {uploadingBanner === "mobile" ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImagePlus className="w-4 h-4" />}
+              {uploadingBanner === "mobile" ? "Enviando..." : form.bannerMobileUrl ? "Trocar imagem" : "Enviar imagem"}
+            </button>
+            <input ref={bannerMobileRef} type="file" accept="image/*" className="hidden"
+              onChange={(e) => { const f = e.target.files?.[0]; if (f) { setCropTarget("mobile"); setCropFile(f); } e.target.value = ""; }} />
+          </div>
+        </div>
+      </div>
+
+      {cropFile && (
+        <ImageCropModal
+          file={cropFile}
+          circular={cropTarget === "logo"}
+          onConfirm={async (cropped) => {
+            const target = cropTarget;
+            setCropFile(null);
+            if (target === "logo") await uploadLogo(cropped);
+            else await uploadBannerImage(cropped, "mobile");
+          }}
+          onCancel={() => setCropFile(null)}
+        />
+      )}
+
+      {/* Paleta do banner desktop */}
+      <div>
+        <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Paleta do banner (desktop)</label>
+        <div className="mt-2 flex items-center gap-3">
+          <div
+            className="flex-1 h-12 rounded-xl border dark:border-gray-700"
+            style={{ background: `linear-gradient(135deg, ${form.bannerGradientFrom || "#7e22ce"}, ${form.bannerGradientTo || "#a855f7"})` }}
+          />
+          <label className="relative cursor-pointer" title="Cor inicial">
+            <span className="w-9 h-9 rounded-lg border border-gray-300 dark:border-gray-600 shadow-sm block"
+              style={{ backgroundColor: form.bannerGradientFrom || "#7e22ce" }} />
+            <input type="color" value={form.bannerGradientFrom || "#7e22ce"}
+              onChange={(e) => field("bannerGradientFrom", e.target.value)}
+              className="absolute inset-0 opacity-0 w-full h-full cursor-pointer" />
+          </label>
+          <label className="relative cursor-pointer" title="Cor final">
+            <span className="w-9 h-9 rounded-lg border border-gray-300 dark:border-gray-600 shadow-sm block"
+              style={{ backgroundColor: form.bannerGradientTo || "#a855f7" }} />
+            <input type="color" value={form.bannerGradientTo || "#a855f7"}
+              onChange={(e) => field("bannerGradientTo", e.target.value)}
+              className="absolute inset-0 opacity-0 w-full h-full cursor-pointer" />
+          </label>
+        </div>
+      </div>
+
+      {/* Banner — texto */}
       <div>
         <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Texto do banner</label>
         <div className="mt-2 space-y-3">

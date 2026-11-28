@@ -23,6 +23,10 @@ export interface StoreConfig {
   bannerTitleHighlightColor: string;
   bannerSubtitle: string;
   bannerSubtitleColor: string;
+  bannerImageUrl: string;
+  bannerMobileUrl: string;
+  bannerGradientFrom: string;
+  bannerGradientTo: string;
 }
 
 export interface Category {
@@ -79,6 +83,10 @@ const defaultConfig: StoreConfig = {
   bannerTitleHighlightColor: "#a3e635",
   bannerSubtitle: "Açaí, sorvetes, milk-shakes e muito mais, pertinho de você.",
   bannerSubtitleColor: "#ffffffcc",
+  bannerImageUrl: "",
+  bannerMobileUrl: "",
+  bannerGradientFrom: "#7e22ce",
+  bannerGradientTo: "#a855f7",
 };
 
 const defaultCategories: Category[] = staticCategories.map((c, i) => ({

@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { collection, doc, setDoc, deleteDoc, updateDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+import { uploadImage } from "@/lib/cloudinary";
+import { ImageCropModal } from "@/components/admin/ImageCropModal";
 import { useStoreData } from "@/context/StoreDataContext";
 import { Product } from "@/data/products";
 import { toast } from "sonner";
-import { Pencil, Trash2, Plus, X, Loader2, ChevronDown, ChevronUp, GripVertical, Check } from "lucide-react";
+import { ImagePlus, Pencil, Trash2, Plus, X, Loader2, ChevronDown, ChevronUp, GripVertical, Check } from "lucide-react";
 import {
   DndContext,
   closestCenter,
@@ -175,6 +177,9 @@ export function AdminProdutos() {
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [togglingId, setTogglingId] = useState<string | null>(null);
   const [showAdvanced, setShowAdvanced] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
+  const [cropFile, setCropFile] = useState<File | null>(null);
+  const imageInputRef = useRef<HTMLInputElement>(null);
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
 
@@ -257,6 +262,19 @@ export function AdminProdutos() {
     }
   }
 
+  async function uploadProductImage(file: File) {
+    setUploadingImage(true);
+    try {
+      const url = await uploadImage(file);
+      setEditingForm((p) => p && ({ ...p, imageUrl: url }));
+      toast.success("Imagem enviada!");
+    } catch (e: any) {
+      toast.error(e?.message ?? "Erro ao enviar imagem");
+    } finally {
+      setUploadingImage(false);
+    }
+  }
+
   async function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event;
     if (!over || active.id === over.id) return;
@@ -296,11 +314,57 @@ export function AdminProdutos() {
         )}
 
         <div className="space-y-4">
-          {editingForm.imageUrl && (
-            <div className="w-20 h-20 rounded-xl border overflow-hidden shrink-0">
-              <img src={editingForm.imageUrl} alt="" className="w-full h-full object-cover" />
+          {/* Foto do produto */}
+          <div>
+            <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Foto do produto</label>
+            <div className="mt-2 flex items-center gap-3">
+              <div
+                className="w-20 h-20 rounded-xl border dark:border-gray-700 overflow-hidden bg-gray-100 dark:bg-gray-800 flex items-center justify-center shrink-0 cursor-pointer"
+                onClick={() => imageInputRef.current?.click()}
+              >
+                {editingForm.imageUrl ? (
+                  <img src={editingForm.imageUrl} alt="" className="w-full h-full object-cover" />
+                ) : (
+                  <ImagePlus className="w-6 h-6 text-gray-400" />
+                )}
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <button
+                  type="button"
+                  disabled={uploadingImage}
+                  onClick={() => imageInputRef.current?.click()}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition ${
+                    uploadingImage
+                      ? "bg-gray-100 dark:bg-gray-800 text-gray-400 cursor-not-allowed"
+                      : "bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 hover:bg-purple-100 dark:hover:bg-purple-900/40"
+                  }`}
+                >
+                  {uploadingImage ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImagePlus className="w-4 h-4" />}
+                  {uploadingImage ? "Enviando..." : editingForm.imageUrl ? "Trocar foto" : "Enviar foto"}
+                </button>
+                {editingForm.imageUrl && !uploadingImage && (
+                  <button
+                    type="button"
+                    onClick={() => setEditingForm((p) => p && ({ ...p, imageUrl: "" }))}
+                    className="text-xs text-red-500 hover:text-red-600 text-left px-1"
+                  >
+                    Remover foto
+                  </button>
+                )}
+              </div>
+              <input
+                ref={imageInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) setCropFile(file);
+                  e.target.value = "";
+                }}
+              />
             </div>
-          )}
+          </div>
 
           <FormField label="Nome *" value={editingForm.name}
             onChange={(v) => setEditingForm((p) => p && ({ ...p, name: v }))} />
@@ -400,6 +464,17 @@ export function AdminProdutos() {
                 </div>
               </div>
             </div>
+          )}
+
+          {cropFile && (
+            <ImageCropModal
+              file={cropFile}
+              onConfirm={async (cropped) => {
+                setCropFile(null);
+                await uploadProductImage(cropped);
+              }}
+              onCancel={() => setCropFile(null)}
+            />
           )}
 
           <div className="flex gap-3 pt-2">

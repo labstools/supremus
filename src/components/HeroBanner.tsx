@@ -12,7 +12,8 @@ export function HeroBanner() {
   return (
     <section className="relative w-full ">
       {/* DESKTOP COM GRADIENTE + BORDA ARREDONDADA */}
-      <div className="relative hidden md:block bg-gradient-to-br from-purple-700 to-purple-500 text-white overflow-hidden rounded-b-[40px] pb-10 pt-6">
+      <div className="relative hidden md:block text-white overflow-hidden rounded-b-[40px] pb-10 pt-6"
+        style={{ background: `linear-gradient(135deg, ${config.bannerGradientFrom || "#7e22ce"}, ${config.bannerGradientTo || "#a855f7"})` }}>
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-2 gap-6 items-center">
           {/* Texto */}
           <div>
@@ -38,15 +39,6 @@ export function HeroBanner() {
             </div>
           </div>
 
-          {/* Imagem Desktop */}
-          <div className="flex justify-end">
-            <img
-              src="/acai-banner.png"
-              alt="Açaí"
-              className="w-[380px] drop-shadow-xl translate-y-4"
-              onError={(e) => (e.currentTarget.style.display = "none")}
-            />
-          </div>
         </div>
       </div>
 
@@ -65,7 +57,7 @@ export function HeroBanner() {
 
         {/* Imagem Mobile */}
         <img
-          src="/banner.png"
+          src={config.bannerMobileUrl || "/banner.png"}
           alt="Banner Mobile"
           className="w-full h-auto object-cover"
         />
