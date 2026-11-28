@@ -1,18 +1,3 @@
-import acai300ml from "@/assets/Acai300ml.png";
-import acai400ml from "@/assets/Acai400ml.png";
-import acai500ml from "@/assets/Acai500ml.png";
-import acai600ml from "@/assets/Acai600ml.png";
-import acai700ml from "@/assets/Acai700ml.png";
-import acai1000ml from "@/assets/Acai1000ml.jpg";
-import mlk3 from "@/assets/mlk-3.jpg";
-import mlk4 from "@/assets/mlk-4.png";
-import mlk5 from "@/assets/mlk-5.png";
-import gelato200ml from "@/assets/gelato200.png";
-import gelato300ml from "@/assets/gelato300.png";
-import gelato400ml from "@/assets/gelato400.png";
-import gelato500ml from "@/assets/gelato500.png";
-import gelato600ml from "@/assets/gelato600.png";
-import gelato900ml from "@/assets/gelato900.png";
 
 export interface Product {
   id: string;
@@ -61,7 +46,6 @@ export const products: Product[] = [
     
     description:
       "Açaí super cremoso de 300ml com direito a cobertura e 2 adicionais!",
-    image: acai300ml,
     adicionais: [
       "CREME DE COOKIES",
       "CREME DE COOKIES CHOCOLATE",
@@ -126,7 +110,6 @@ export const products: Product[] = [
     regras: { adicionais: { min: 1, max: 3 } },
     description:
       "Açaí super cremoso de 400ml com direito a cobertura e 3 adicionais!",
-    image: acai400ml,
     adicionais: [
       "CREME DE COOKIES",
       "CREME DE COOKIES CHOCOLATE",
@@ -190,7 +173,6 @@ export const products: Product[] = [
      regras: { adicionais: { min: 1, max: 4 } },
     description:
       "Açaí super cremoso de 500ml com direito a cobertura e 4 adicionais!",
-    image: acai500ml,
     adicionais: [
       "CREME DE COOKIES",
       "CREME DE COOKIES CHOCOLATE",
@@ -254,7 +236,6 @@ export const products: Product[] = [
     regras: { adicionais: { min: 1, max: 5 } },
     description:
       "Açaí super cremoso de 600ml com direito a cobertura e 5 adicionais!",
-    image: acai600ml,
     adicionais: [
       "CREME DE COOKIES",
       "CREME DE COOKIES CHOCOLATE",
@@ -318,7 +299,6 @@ export const products: Product[] = [
     regras: { adicionais: { min: 1, max: 6 } },
     description:
       "Açaí super cremoso de 700ml com direito a cobertura e 6 adicionais!",
-    image: acai700ml,
     adicionais: [
       "CREME DE COOKIES",
       "CREME DE COOKIES CHOCOLATE",
@@ -382,7 +362,6 @@ export const products: Product[] = [
     regras: { adicionais: { min: 1, max: 7 } },
     description:
       "Açaí super cremoso de 1 litro com direito a cobertura e 7 adicionais!",
-    image: acai1000ml,
     adicionais: [
       "CREME DE COOKIES",
       "CREME DE COOKIES CHOCOLATE",
@@ -446,7 +425,6 @@ export const products: Product[] = [
     size: "300ml",
     price: 14,
     description: "Milkshake mega cremoso de 300ml.",
-    image: mlk3,
     sabores: [
       "OVO MALTINE",
       "MORANGO",
@@ -472,7 +450,6 @@ export const products: Product[] = [
     size: "400ml",
     price: 16,
     description: "Milkshake mega cremoso de 400ml.",
-    image: mlk4,
     sabores: [
       "OVO MALTINE",
       "MORANGO",
@@ -498,7 +475,6 @@ export const products: Product[] = [
     size: "500ml",
     price: 18,
     description: "Milkshake mega cremoso de 500ml.",
-    image: mlk5,
     sabores: [
       "OVO MALTINE",
       "MORANGO",
@@ -530,7 +506,6 @@ export const products: Product[] = [
     },
     description:
       "Gelato saboroso de 200g com direito a 2 sabores + 2 adicionais.",
-    image: gelato200ml,
     adicionais: [
       "CREME DE COOKIES",
       "CREME DE COOKIES CHOCOLATE",
@@ -613,7 +588,6 @@ export const products: Product[] = [
     },
     description:
       "Gelato saboroso de 300g com direito a 3 sabores + 3 adicionais.",
-    image: gelato300ml,
     adicionais: [
       "CREME DE COOKIES",
       "CREME DE COOKIES CHOCOLATE",
@@ -696,7 +670,6 @@ export const products: Product[] = [
     },
     description:
       "Gelato saboroso de 400g com direito a 3 sabores + 3 adicionais.",
-    image: gelato400ml,
     adicionais: [
       "CREME DE COOKIES",
       "CREME DE COOKIES CHOCOLATE",
@@ -779,7 +752,6 @@ export const products: Product[] = [
     },
     description:
       "Gelato saboroso de 500g com direito a 4 sabores + 4 adicionais.",
-    image: gelato500ml,
    adicionais: [
       "CREME DE COOKIES",
       "CREME DE COOKIES CHOCOLATE",
@@ -862,7 +834,6 @@ export const products: Product[] = [
     },
     description:
       "Gelato saboroso de 600g com direito a 4 sabores + 5 adicionais.",
-    image: gelato600ml,
     adicionais: [
       "CREME DE COOKIES",
       "CREME DE COOKIES CHOCOLATE",
@@ -945,7 +916,6 @@ export const products: Product[] = [
     },
     description:
       "Gelato saboroso de 900g com direito a 4 sabores + 6 adicionais.",
-    image: gelato900ml,
     adicionais: [
       "CREME DE COOKIES",
       "CREME DE COOKIES CHOCOLATE",
