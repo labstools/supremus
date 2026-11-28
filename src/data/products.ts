@@ -35,6 +35,13 @@ export interface Product {
 
 export type OptionType = "sabor" | "adicional" | "cobertura";
 
+export interface Adicional {
+  id: string;
+  name: string;
+  price: number;
+  type: OptionType;
+}
+
 export const categories = [
   { id: "acai", name: "Açaí", icon: "" },
   { id: "milkshake", name: "Milkshake", icon: "" },

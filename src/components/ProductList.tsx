@@ -1,4 +1,5 @@
-import { products, categories, Product } from '@/data/products';
+import { Product } from '@/data/products';
+import { useStoreData } from '@/context/StoreDataContext';
 import { ProductCard } from './ProductCard';
 
 interface ProductListProps {
@@ -7,6 +8,7 @@ interface ProductListProps {
 }
 
 export function ProductList({ activeCategory, onProductSelect }: ProductListProps) {
+  const { products, categories } = useStoreData();
   const filteredProducts = products.filter(p => p.category === activeCategory);
   const categoryName = categories.find(c => c.id === activeCategory)?.name || '';
 

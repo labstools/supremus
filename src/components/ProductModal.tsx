@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { X, Minus, Plus, Check, AlertCircle } from "lucide-react";
 import { Product } from "@/data/products";
 import { useCart } from "@/context/CartContext";
-import { isStoreOpen, getStoreStatus } from "@/data/storeConfig";
+import { useStoreData } from "@/context/StoreDataContext";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { OptionGroup } from "@/components/product/OptionGroup";
@@ -28,7 +28,8 @@ export function ProductModal({
   const [observation, setObservation] = useState("");
   const [selectedSabores, setSelectedSabores] = useState<string[]>([]);
 
-  const storeStatus = getStoreStatus();
+  const { isOpen, storeStatusMessage } = useStoreData();
+  const storeStatus = { isOpen, message: storeStatusMessage };
 
   const MIN_ADICIONAIS = product.regras?.adicionais?.min ?? 0;
   const MAX_ADICIONAIS = product.regras?.adicionais?.max ?? Infinity;
@@ -90,7 +91,7 @@ export function ProductModal({
   const itemTotal = product.price * quantity;
 
   const handleAddToCart = () => {
-    if (!isStoreOpen()) {
+    if (!isOpen) {
       toast.error("Loja fechada no momento", {
         description: storeStatus.message,
       });

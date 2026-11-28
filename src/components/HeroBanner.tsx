@@ -1,7 +1,7 @@
-import { getStoreStatus } from "@/data/storeConfig";
+import { useStoreData } from "@/context/StoreDataContext";
 
 export function HeroBanner() {
-  const { isOpen, message } = getStoreStatus();
+  const { isOpen, storeStatusMessage: message } = useStoreData();
 
   return (
     <section className="relative w-full ">

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChevronLeft } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { WHATSAPP_NUMBER } from "@/data/products";
+import { useStoreData } from "@/context/StoreDataContext";
 import { DeliveryType } from "./Cart";
 import { cn } from "@/lib/utils";
 
@@ -24,6 +24,8 @@ type PaymentMethod = "pix" | "credito" | "debito" | "dinheiro";
 
 export function CartStepPayment({ deliveryType, clientData, onBack }: Props) {
   const { items, total } = useCart();
+  const { config } = useStoreData();
+  const WHATSAPP_NUMBER = config.whatsapp;
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | null>(
     null

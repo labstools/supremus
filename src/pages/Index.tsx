@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CartProvider } from '@/context/CartContext';
+import { StoreDataProvider } from '@/context/StoreDataContext';
 import { Header } from '@/components/Header';
 import { HeroBanner } from '@/components/HeroBanner';
 import { CategoryTabs } from '@/components/CategoryTabs';
@@ -48,9 +49,11 @@ function StorePage() {
 
 const Index = () => {
   return (
-    <CartProvider>
-      <StorePage />
-    </CartProvider>
+    <StoreDataProvider>
+      <CartProvider>
+        <StorePage />
+      </CartProvider>
+    </StoreDataProvider>
   );
 };
 

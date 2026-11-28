@@ -1,4 +1,4 @@
-import { categories } from '@/data/products';
+import { useStoreData } from '@/context/StoreDataContext';
 import { cn } from '@/lib/utils';
 
 interface CategoryTabsProps {
@@ -7,6 +7,7 @@ interface CategoryTabsProps {
 }
 
 export function CategoryTabs({ activeCategory, onCategoryChange }: CategoryTabsProps) {
+  const { categories } = useStoreData();
   return (
     <div className="sticky top-16 z-40 bg-background py-3 border-b border-border">
       <div className="container">
