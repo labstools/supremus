@@ -3,17 +3,24 @@ import { doc, setDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useStoreData, StoreConfig } from "@/context/StoreDataContext";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { Loader2, Check } from "lucide-react";
 
 const DAYS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
 export function AdminLoja() {
   const { config } = useStoreData();
   const [form, setForm] = useState<StoreConfig>(config);
+  const [original, setOriginal] = useState<StoreConfig>(config);
   const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+
+  const isDirty = JSON.stringify(form) !== JSON.stringify(original);
 
   useEffect(() => {
-    if (!saving) setForm(config);
+    if (!saving) {
+      setForm(config);
+      setOriginal(config);
+    }
   }, [config]);
 
   function field(key: keyof StoreConfig, value: string) {
@@ -34,6 +41,9 @@ export function AdminLoja() {
     try {
       await setDoc(doc(db, "config", "store"), form);
       toast.success("Configurações salvas!");
+      setOriginal(form);
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2000);
     } catch {
       toast.error("Erro ao salvar");
     } finally {
@@ -66,20 +76,30 @@ export function AdminLoja() {
           <div className="flex items-center gap-2">
             <span className="text-sm text-gray-500 dark:text-gray-400">Abre às</span>
             <input
-              type="time"
+              type="text"
               value={form.hours.open}
-              onChange={(e) => setForm((p) => ({ ...p, hours: { ...p.hours, open: e.target.value } }))}
-              className="border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400"
+              onChange={(e) => {
+                const v = e.target.value.replace(/[^0-9:]/g, "").slice(0, 5);
+                setForm((p) => ({ ...p, hours: { ...p.hours, open: v } }));
+              }}
+              placeholder="HH:MM"
+              maxLength={5}
+              className="border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400 w-20 text-center font-mono"
             />
           </div>
           <span className="text-gray-400">→</span>
           <div className="flex items-center gap-2">
             <span className="text-sm text-gray-500 dark:text-gray-400">Fecha às</span>
             <input
-              type="time"
+              type="text"
               value={form.hours.close}
-              onChange={(e) => setForm((p) => ({ ...p, hours: { ...p.hours, close: e.target.value } }))}
-              className="border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400"
+              onChange={(e) => {
+                const v = e.target.value.replace(/[^0-9:]/g, "").slice(0, 5);
+                setForm((p) => ({ ...p, hours: { ...p.hours, close: v } }));
+              }}
+              placeholder="HH:MM"
+              maxLength={5}
+              className="border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400 w-20 text-center font-mono"
             />
           </div>
         </div>
@@ -122,11 +142,17 @@ export function AdminLoja() {
 
       <button
         onClick={save}
-        disabled={saving}
-        className="w-full flex items-center justify-center gap-2 py-3 bg-purple-600 text-white rounded-xl font-semibold hover:bg-purple-700 disabled:opacity-50 transition"
+        disabled={saving || saved || !isDirty}
+        className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold transition ${
+          saved
+            ? "bg-green-500 text-white"
+            : isDirty
+            ? "bg-purple-600 text-white hover:bg-purple-700"
+            : "bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 cursor-not-allowed"
+        }`}
       >
-        {saving && <Loader2 className="w-4 h-4 animate-spin" />}
-        {saving ? "Salvando..." : "Salvar configurações"}
+        {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : saved ? <Check className="w-4 h-4" /> : null}
+        {saving ? "Salvando..." : saved ? "Salvo!" : isDirty ? "Salvar alterações" : "Sem alterações"}
       </button>
     </div>
   );
