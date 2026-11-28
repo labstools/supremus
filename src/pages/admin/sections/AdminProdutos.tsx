@@ -166,8 +166,8 @@ function SortableProductItem({
 
 // ─── ADMIN PRODUTOS ──────────────────────────────────────
 export function AdminProdutos() {
-  const { products, categories } = useStoreData();
-  const allProducts = products as FirestoreProduct[];
+  const { allProducts: rawProducts, categories } = useStoreData();
+  const allProducts = rawProducts as FirestoreProduct[];
 
   const [editingForm, setEditingForm] = useState<ProductForm | null>(null);
   const [originalForm, setOriginalForm] = useState<ProductForm | null>(null);
