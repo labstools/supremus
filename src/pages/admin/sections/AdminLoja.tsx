@@ -83,15 +83,18 @@ export function AdminLoja() {
           />
         </div>
         {/* Preview */}
-        <div className="mt-3 rounded-xl bg-gradient-to-br from-purple-700 to-purple-500 px-5 py-4">
-          <p className="text-xl font-extrabold leading-tight" style={{ color: form.bannerTitleColor }}>
-            {form.bannerTitle || <span className="opacity-40 text-white">Título linha 1</span>}
-          </p>
-          <p className="text-xl font-extrabold leading-tight" style={{ color: form.bannerTitleHighlightColor }}>
-            {form.bannerTitleHighlight || <span className="opacity-40 text-white">Título linha 2</span>}
-          </p>
-          <p className="mt-2 text-xs font-semibold leading-relaxed" style={{ color: form.bannerSubtitleColor }}>
-            {form.bannerSubtitle || <span className="opacity-40 text-white">Subtítulo</span>}
+        <div className="mt-3 rounded-xl bg-gradient-to-br from-purple-700 to-purple-500 px-5 py-5">
+          <h1 className="text-2xl font-extrabold leading-tight">
+            <span style={{ color: form.bannerTitleColor || "#ffffff" }}>
+              {form.bannerTitle || <span className="opacity-40">Título linha 1</span>}
+            </span>
+            <br />
+            <span style={{ color: form.bannerTitleHighlightColor || "#a3e635" }}>
+              {form.bannerTitleHighlight || <span className="opacity-40">Título linha 2</span>}
+            </span>
+          </h1>
+          <p className="mt-3 text-sm font-semibold leading-relaxed" style={{ color: form.bannerSubtitleColor || "#ffffffcc" }}>
+            {form.bannerSubtitle || <span className="text-white opacity-40">Subtítulo</span>}
           </p>
         </div>
       </div>
