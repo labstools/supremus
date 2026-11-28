@@ -21,7 +21,7 @@ export function HeroBanner() {
               <span style={{ color: bannerTitleHighlightColor }}>{bannerTitleHighlight}</span>
             </h1>
 
-            <p className="mt-4 text-base font-semibold leading-relaxed" style={{ color: bannerSubtitleColor }}>
+            <p className="mt-4 text-base font-semibold leading-relaxed" style={{ color: bannerSubtitleColor, whiteSpace: "pre-line" }}>
               {bannerSubtitle}
             </p>
 
@@ -77,7 +77,7 @@ export function HeroBanner() {
             <span style={{ color: bannerTitleHighlightColor }}>{bannerTitleHighlight}</span>
           </h1>
 
-          <p className="mt-3 text-xs font-semibold leading-relaxed drop-shadow-lg max-w-[200px] [text-shadow:0_1px_6px_rgba(0,0,0,0.6)]" style={{ color: bannerSubtitleColor }}>
+          <p className="mt-3 text-xs font-semibold leading-relaxed drop-shadow-lg max-w-[200px] [text-shadow:0_1px_6px_rgba(0,0,0,0.6)]" style={{ color: bannerSubtitleColor, whiteSpace: "pre-line" }}>
             {bannerSubtitle}
           </p>
 

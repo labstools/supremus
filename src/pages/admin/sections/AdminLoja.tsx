@@ -80,6 +80,7 @@ export function AdminLoja() {
             onChangeText={(v) => field("bannerSubtitle", v)}
             onChangeColor={(v) => field("bannerSubtitleColor", v)}
             placeholder="Açaí, sorvetes, milk-shakes e muito mais, pertinho de você."
+            multiline
           />
         </div>
         {/* Preview */}
@@ -90,7 +91,7 @@ export function AdminLoja() {
           <p className="text-xl font-extrabold leading-tight" style={{ color: form.bannerTitleHighlightColor }}>
             {form.bannerTitleHighlight || <span className="opacity-40 text-white">Título linha 2</span>}
           </p>
-          <p className="mt-2 text-xs font-semibold leading-relaxed" style={{ color: form.bannerSubtitleColor }}>
+          <p className="mt-2 text-xs font-semibold leading-relaxed" style={{ color: form.bannerSubtitleColor, whiteSpace: "pre-line" }}>
             {form.bannerSubtitle || <span className="opacity-40 text-white">Subtítulo</span>}
           </p>
         </div>
@@ -217,21 +218,33 @@ function Field({ label, value, onChange, placeholder }: {
   );
 }
 
-function BannerField({ label, value, color, onChangeText, onChangeColor, placeholder }: {
+function BannerField({ label, value, color, onChangeText, onChangeColor, placeholder, multiline }: {
   label: string; value: string; color: string;
-  onChangeText: (v: string) => void; onChangeColor: (v: string) => void; placeholder?: string;
+  onChangeText: (v: string) => void; onChangeColor: (v: string) => void;
+  placeholder?: string; multiline?: boolean;
 }) {
+  const inputClass = "min-w-0 flex-1 border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-400";
   return (
     <div>
       <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">{label}</label>
-      <div className="mt-1 flex gap-2">
-        <input
-          value={value}
-          onChange={(e) => onChangeText(e.target.value)}
-          placeholder={placeholder}
-          className="min-w-0 flex-1 border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-400"
-        />
-        <label className="relative flex-shrink-0 flex items-center cursor-pointer" title="Cor do texto">
+      <div className="mt-1 flex gap-2 items-start">
+        {multiline ? (
+          <textarea
+            value={value}
+            onChange={(e) => onChangeText(e.target.value)}
+            placeholder={placeholder}
+            rows={2}
+            className={`${inputClass} resize-none`}
+          />
+        ) : (
+          <input
+            value={value}
+            onChange={(e) => onChangeText(e.target.value)}
+            placeholder={placeholder}
+            className={inputClass}
+          />
+        )}
+        <label className="relative flex-shrink-0 flex items-center cursor-pointer mt-0.5" title="Cor do texto">
           <span
             className="w-9 h-9 rounded-lg border border-gray-300 dark:border-gray-600 shadow-sm block"
             style={{ backgroundColor: color }}
