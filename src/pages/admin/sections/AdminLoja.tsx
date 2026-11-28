@@ -62,7 +62,7 @@ export function AdminLoja() {
       {/* Horário */}
       <div>
         <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Horário de funcionamento</label>
-        <div className="flex items-center gap-3 mt-2">
+        <div className="flex flex-wrap items-center gap-3 mt-2">
           <div className="flex items-center gap-2">
             <span className="text-sm text-gray-500 dark:text-gray-400">Abre às</span>
             <input

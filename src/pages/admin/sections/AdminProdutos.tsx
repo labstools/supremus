@@ -300,7 +300,7 @@ export function AdminProdutos() {
           <FormField label="Nome *" value={editingForm.name}
             onChange={(v) => setEditingForm((p) => p && ({ ...p, name: v }))} />
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Categoria *</label>
               <select value={editingForm.category}
@@ -314,7 +314,7 @@ export function AdminProdutos() {
               onChange={(v) => setEditingForm((p) => p && ({ ...p, size: v }))} placeholder="300ml, 500g..." />
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <PriceField label="Preço *" value={editingForm.price}
               onChange={(v) => setEditingForm((p) => p && ({ ...p, price: v }))} />
             <FormField label="Ordem de exibição" value={editingForm.order} type="number"
@@ -350,7 +350,7 @@ export function AdminProdutos() {
 
           {showAdvanced && (
             <div className="space-y-4 border-t dark:border-gray-700 pt-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Adicionais (1 por linha)</label>
                   <textarea value={editingForm.adicionais}
@@ -370,7 +370,7 @@ export function AdminProdutos() {
                   onChange={(e) => setEditingForm((p) => p && ({ ...p, coberturas: e.target.value }))}
                   rows={4} className="mt-1 w-full border dark:border-gray-700 rounded-lg px-3 py-2 text-xs bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400 resize-none font-mono" />
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Adicionais (min / máx)</label>
                   <div className="flex gap-2 mt-1">

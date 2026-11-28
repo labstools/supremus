@@ -8,7 +8,7 @@ import { AdminCategorias } from "./sections/AdminCategorias";
 import { products as staticProducts, categories as staticCategories } from "@/data/products";
 import { storeConfig } from "@/data/storeConfig";
 import { toast } from "sonner";
-import { LogOut, Store, Package, Tag, Download, Loader2, Lock, Moon, Sun } from "lucide-react";
+import { LogOut, Store, Package, Tag, Download, Loader2, Lock, Moon, Sun, Eye, EyeOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD;
@@ -18,9 +18,10 @@ function AdminLogin({ onLogin }: { onLogin: () => void }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
-  async function tryLogin(e: React.FormEvent) {
-    e.preventDefault();
+  async function tryLogin(e?: React.FormEvent) {
+    e?.preventDefault();
     if (!ADMIN_PASSWORD) { setError(true); return; }
     if (password === ADMIN_PASSWORD) {
       setLoading(true);
@@ -34,39 +35,65 @@ function AdminLogin({ onLogin }: { onLogin: () => void }) {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-sm">
+    <div className="min-h-screen bg-gradient-to-br from-purple-950 via-purple-900 to-indigo-900 flex items-center justify-center p-4">
+      {/* Círculos decorativos */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-32 -left-32 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
+        <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl" />
+      </div>
+
+      <div className="relative w-full max-w-sm">
+        {/* Logo / ícone */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 bg-purple-100 rounded-2xl mb-4">
-            <Lock className="w-7 h-7 text-purple-600" />
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-white/10 backdrop-blur rounded-2xl mb-4 ring-1 ring-white/20">
+            <Lock className="w-7 h-7 text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">Painel Admin</h1>
+          <h1 className="text-2xl font-bold text-white">Painel Admin</h1>
+          <p className="text-sm text-purple-300 mt-1">Opa Açaí</p>
         </div>
-        <form onSubmit={tryLogin} className="bg-white rounded-2xl shadow-sm border p-6 space-y-4">
+
+        {/* Card */}
+        <div className="bg-white/10 backdrop-blur-md rounded-2xl ring-1 ring-white/20 p-6 space-y-4 shadow-2xl">
           <div>
-            <label className="text-sm font-medium text-gray-700">Senha</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => { setPassword(e.target.value); setError(false); }}
-              autoFocus
-              className={cn(
-                "mt-1 w-full border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400",
-                error && "border-red-400 focus:ring-red-400"
-              )}
-              placeholder="Digite a senha"
-            />
+            <label className="text-sm font-medium text-purple-200">Senha</label>
+            <div className="relative mt-1.5">
+              <input
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => { setPassword(e.target.value); setError(false); }}
+                onKeyDown={(e) => e.key === "Enter" && tryLogin()}
+                autoFocus
+                className={cn(
+                  "w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 pr-11 text-sm text-white placeholder-purple-300 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent transition",
+                  error && "border-red-400 focus:ring-red-400"
+                )}
+                placeholder="Digite a senha"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-purple-300 hover:text-white transition"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
             {error && (
-              <p className="text-xs text-red-500 mt-1">
+              <p className="text-xs text-red-300 mt-1.5">
                 {!ADMIN_PASSWORD ? "VITE_ADMIN_PASSWORD não configurada no .env.local" : "Senha incorreta"}
               </p>
             )}
           </div>
-          <button type="submit" disabled={loading} className="w-full flex items-center justify-center gap-2 py-3 bg-purple-600 text-white rounded-xl font-semibold hover:bg-purple-700 disabled:opacity-70 transition">
+
+          <button
+            type="button"
+            onClick={(e) => tryLogin(e as any)}
+            disabled={loading}
+            className="w-full flex items-center justify-center gap-2 py-3 bg-white text-purple-700 rounded-xl font-semibold hover:bg-purple-50 disabled:opacity-70 transition shadow-lg"
+          >
             {loading && <Loader2 className="w-4 h-4 animate-spin" />}
             {loading ? "Entrando..." : "Entrar"}
           </button>
-        </form>
+        </div>
       </div>
     </div>
   );
@@ -179,13 +206,13 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
         {/* Tabs */}
         <div className="bg-white dark:bg-gray-900 border-b dark:border-gray-800">
           <div className="max-w-3xl mx-auto px-4">
-            <div className="flex">
+            <div className="flex overflow-x-auto">
               {tabs.map((t) => (
                 <button
                   key={t.id}
                   onClick={() => setTab(t.id)}
                   className={cn(
-                    "flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition",
+                    "flex items-center gap-2 px-4 sm:px-5 py-3 text-sm font-medium border-b-2 transition whitespace-nowrap",
                     tab === t.id
                       ? "border-purple-600 text-purple-700 dark:text-purple-400"
                       : "border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"

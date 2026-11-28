@@ -73,24 +73,26 @@ export function AdminCategorias() {
       {/* Adicionar */}
       <div className="border-t dark:border-gray-800 pt-6">
         <h3 className="font-semibold text-gray-700 dark:text-gray-300 mb-4">Nova categoria</h3>
-        <div className="flex gap-3">
-          <input
-            value={newIcon}
-            onChange={(e) => setNewIcon(e.target.value)}
-            placeholder="Emoji"
-            className="w-16 border dark:border-gray-700 rounded-lg px-3 py-2 text-sm text-center bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400"
-          />
-          <input
-            value={newName}
-            onChange={(e) => setNewName(e.target.value)}
-            placeholder="Nome da categoria"
-            onKeyDown={(e) => e.key === "Enter" && addCategory()}
-            className="flex-1 border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-400"
-          />
+        <div className="flex flex-col gap-3">
+          <div className="flex gap-3">
+            <input
+              value={newIcon}
+              onChange={(e) => setNewIcon(e.target.value)}
+              placeholder="Emoji"
+              className="w-16 shrink-0 border dark:border-gray-700 rounded-lg px-3 py-2 text-sm text-center bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400"
+            />
+            <input
+              value={newName}
+              onChange={(e) => setNewName(e.target.value)}
+              placeholder="Nome da categoria"
+              onKeyDown={(e) => e.key === "Enter" && addCategory()}
+              className="flex-1 min-w-0 border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-400"
+            />
+          </div>
           <button
             onClick={addCategory}
             disabled={adding || !newName.trim()}
-            className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg text-sm font-medium hover:bg-purple-700 disabled:opacity-50 transition"
+            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-purple-600 text-white rounded-lg text-sm font-medium hover:bg-purple-700 disabled:opacity-50 transition"
           >
             {adding ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
             Adicionar
