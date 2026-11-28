@@ -17,6 +17,12 @@ export interface StoreConfig {
   googleMapsEmbed: string;
   googleReview: string;
   copyright: string;
+  bannerTitle: string;
+  bannerTitleColor: string;
+  bannerTitleHighlight: string;
+  bannerTitleHighlightColor: string;
+  bannerSubtitle: string;
+  bannerSubtitleColor: string;
 }
 
 export interface Category {
@@ -67,6 +73,12 @@ const defaultConfig: StoreConfig = {
   googleMapsEmbed: staticConfig.location.googleMapsEmbed,
   googleReview: staticConfig.contact.googleReview,
   copyright: staticConfig.copyright,
+  bannerTitle: "O sabor que você ama,",
+  bannerTitleColor: "#ffffff",
+  bannerTitleHighlight: "no conforto da sua casa!",
+  bannerTitleHighlightColor: "#a3e635",
+  bannerSubtitle: "Açaí, sorvetes, milk-shakes e muito mais, pertinho de você.",
+  bannerSubtitleColor: "#ffffffcc",
 };
 
 const defaultCategories: Category[] = staticCategories.map((c, i) => ({
@@ -98,7 +110,7 @@ export function StoreDataProvider({ children }: { children: React.ReactNode }) {
     const unsubConfig = onSnapshot(
       doc(db, "config", "store"),
       (snap) => {
-        if (snap.exists()) setConfig(snap.data() as StoreConfig);
+        if (snap.exists()) setConfig({ ...defaultConfig, ...snap.data() as StoreConfig });
         setConfigLoaded(true);
       },
       () => setConfigLoaded(true)

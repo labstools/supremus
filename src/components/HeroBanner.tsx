@@ -1,7 +1,13 @@
 import { useStoreData } from "@/context/StoreDataContext";
 
 export function HeroBanner() {
-  const { isOpen, storeStatusMessage: message } = useStoreData();
+  const { isOpen, storeStatusMessage: message, config } = useStoreData();
+  const bannerTitle = config.bannerTitle || "O sabor que você ama,";
+  const bannerTitleColor = config.bannerTitleColor || "#ffffff";
+  const bannerTitleHighlight = config.bannerTitleHighlight || "no conforto da sua casa!";
+  const bannerTitleHighlightColor = config.bannerTitleHighlightColor || "#a3e635";
+  const bannerSubtitle = config.bannerSubtitle || "Açaí, sorvetes, milk-shakes e muito mais, pertinho de você.";
+  const bannerSubtitleColor = config.bannerSubtitleColor || "#ffffffcc";
 
   return (
     <section className="relative w-full ">
@@ -11,12 +17,12 @@ export function HeroBanner() {
           {/* Texto */}
           <div>
             <h1 className="text-5xl font-extrabold leading-tight mt-4 whitespace-nowrap">
-              O sabor que você ama,<br />
-              <span className="text-[#a3e635]">no conforto da sua casa!</span>
+              <span style={{ color: bannerTitleColor }}>{bannerTitle}</span><br />
+              <span style={{ color: bannerTitleHighlightColor }}>{bannerTitleHighlight}</span>
             </h1>
 
-            <p className="mt-4 text-base font-semibold text-white/90 leading-relaxed">
-              Açaí, sorvetes, milk-shakes e muito mais,<br />pertinho de você.
+            <p className="mt-4 text-base font-semibold leading-relaxed" style={{ color: bannerSubtitleColor, whiteSpace: "pre-line" }}>
+              {bannerSubtitle}
             </p>
 
             <div className="flex items-center gap-3 mt-6 text-xs">
@@ -67,12 +73,12 @@ export function HeroBanner() {
         {/* Conteúdo sobreposto */}
         <div className="mt-10 absolute inset-0 px-3 py-10 flex flex-col justify-start z-30">
           <h1 className="text-[26px] font-extrabold leading-tight drop-shadow-md whitespace-nowrap">
-            O sabor que você ama,<br />
-            <span className="text-[#a3e635]">no conforto da sua casa!</span>
+            <span style={{ color: bannerTitleColor }}>{bannerTitle}</span><br />
+            <span style={{ color: bannerTitleHighlightColor }}>{bannerTitleHighlight}</span>
           </h1>
 
-          <p className="mt-3 text-xs font-semibold text-white leading-relaxed drop-shadow-lg max-w-[200px] [text-shadow:0_1px_6px_rgba(0,0,0,0.6)]">
-            Açaí, sorvetes, milk-shakes<br />e muito mais, pertinho de você.
+          <p className="mt-3 text-xs font-semibold leading-relaxed drop-shadow-lg max-w-[200px] [text-shadow:0_1px_6px_rgba(0,0,0,0.6)]" style={{ color: bannerSubtitleColor, whiteSpace: "pre-line" }}>
+            {bannerSubtitle}
           </p>
 
           <div className="flex items-center gap-2 mt-auto mb-4 text-[8px]">

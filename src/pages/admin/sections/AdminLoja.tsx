@@ -3,17 +3,24 @@ import { doc, setDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useStoreData, StoreConfig } from "@/context/StoreDataContext";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { Loader2, Check } from "lucide-react";
 
 const DAYS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
 export function AdminLoja() {
   const { config } = useStoreData();
   const [form, setForm] = useState<StoreConfig>(config);
+  const [original, setOriginal] = useState<StoreConfig>(config);
   const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+
+  const isDirty = JSON.stringify(form) !== JSON.stringify(original);
 
   useEffect(() => {
-    if (!saving) setForm(config);
+    if (!saving) {
+      setForm(config);
+      setOriginal(config);
+    }
   }, [config]);
 
   function field(key: keyof StoreConfig, value: string) {
@@ -34,6 +41,9 @@ export function AdminLoja() {
     try {
       await setDoc(doc(db, "config", "store"), form);
       toast.success("Configurações salvas!");
+      setOriginal(form);
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2000);
     } catch {
       toast.error("Erro ao salvar");
     } finally {
@@ -43,6 +53,50 @@ export function AdminLoja() {
 
   return (
     <div className="space-y-6">
+      {/* Banner */}
+      <div>
+        <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Texto do banner</label>
+        <div className="mt-2 space-y-3">
+          <BannerField
+            label="Título — linha 1"
+            value={form.bannerTitle}
+            color={form.bannerTitleColor}
+            onChangeText={(v) => field("bannerTitle", v)}
+            onChangeColor={(v) => field("bannerTitleColor", v)}
+            placeholder="O sabor que você ama,"
+          />
+          <BannerField
+            label="Título — linha 2"
+            value={form.bannerTitleHighlight}
+            color={form.bannerTitleHighlightColor}
+            onChangeText={(v) => field("bannerTitleHighlight", v)}
+            onChangeColor={(v) => field("bannerTitleHighlightColor", v)}
+            placeholder="no conforto da sua casa!"
+          />
+          <BannerField
+            label="Subtítulo"
+            value={form.bannerSubtitle}
+            color={form.bannerSubtitleColor}
+            onChangeText={(v) => field("bannerSubtitle", v)}
+            onChangeColor={(v) => field("bannerSubtitleColor", v)}
+            placeholder="Açaí, sorvetes, milk-shakes e muito mais, pertinho de você."
+            multiline
+          />
+        </div>
+        {/* Preview */}
+        <div className="mt-3 rounded-xl bg-gradient-to-br from-purple-700 to-purple-500 px-5 py-4">
+          <p className="text-xl font-extrabold leading-tight" style={{ color: form.bannerTitleColor }}>
+            {form.bannerTitle || <span className="opacity-40 text-white">Título linha 1</span>}
+          </p>
+          <p className="text-xl font-extrabold leading-tight" style={{ color: form.bannerTitleHighlightColor }}>
+            {form.bannerTitleHighlight || <span className="opacity-40 text-white">Título linha 2</span>}
+          </p>
+          <p className="mt-2 text-xs font-semibold leading-relaxed" style={{ color: form.bannerSubtitleColor, whiteSpace: "pre-line" }}>
+            {form.bannerSubtitle || <span className="opacity-40 text-white">Subtítulo</span>}
+          </p>
+        </div>
+      </div>
+
       {/* Nome */}
       <Field label="Nome da loja" value={form.name} onChange={(v) => field("name", v)} />
 
@@ -66,20 +120,30 @@ export function AdminLoja() {
           <div className="flex items-center gap-2">
             <span className="text-sm text-gray-500 dark:text-gray-400">Abre às</span>
             <input
-              type="time"
+              type="text"
               value={form.hours.open}
-              onChange={(e) => setForm((p) => ({ ...p, hours: { ...p.hours, open: e.target.value } }))}
-              className="border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400"
+              onChange={(e) => {
+                const v = e.target.value.replace(/[^0-9:]/g, "").slice(0, 5);
+                setForm((p) => ({ ...p, hours: { ...p.hours, open: v } }));
+              }}
+              placeholder="HH:MM"
+              maxLength={5}
+              className="border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400 w-20 text-center font-mono"
             />
           </div>
           <span className="text-gray-400">→</span>
           <div className="flex items-center gap-2">
             <span className="text-sm text-gray-500 dark:text-gray-400">Fecha às</span>
             <input
-              type="time"
+              type="text"
               value={form.hours.close}
-              onChange={(e) => setForm((p) => ({ ...p, hours: { ...p.hours, close: e.target.value } }))}
-              className="border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400"
+              onChange={(e) => {
+                const v = e.target.value.replace(/[^0-9:]/g, "").slice(0, 5);
+                setForm((p) => ({ ...p, hours: { ...p.hours, close: v } }));
+              }}
+              placeholder="HH:MM"
+              maxLength={5}
+              className="border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400 w-20 text-center font-mono"
             />
           </div>
         </div>
@@ -122,11 +186,17 @@ export function AdminLoja() {
 
       <button
         onClick={save}
-        disabled={saving}
-        className="w-full flex items-center justify-center gap-2 py-3 bg-purple-600 text-white rounded-xl font-semibold hover:bg-purple-700 disabled:opacity-50 transition"
+        disabled={saving || saved || !isDirty}
+        className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold transition ${
+          saved
+            ? "bg-green-500 text-white"
+            : isDirty
+            ? "bg-purple-600 text-white hover:bg-purple-700"
+            : "bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 cursor-not-allowed"
+        }`}
       >
-        {saving && <Loader2 className="w-4 h-4 animate-spin" />}
-        {saving ? "Salvando..." : "Salvar configurações"}
+        {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : saved ? <Check className="w-4 h-4" /> : null}
+        {saving ? "Salvando..." : saved ? "Salvo!" : isDirty ? "Salvar alterações" : "Sem alterações"}
       </button>
     </div>
   );
@@ -144,6 +214,49 @@ function Field({ label, value, onChange, placeholder }: {
         placeholder={placeholder}
         className="mt-1 w-full border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-400"
       />
+    </div>
+  );
+}
+
+function BannerField({ label, value, color, onChangeText, onChangeColor, placeholder, multiline }: {
+  label: string; value: string; color: string;
+  onChangeText: (v: string) => void; onChangeColor: (v: string) => void;
+  placeholder?: string; multiline?: boolean;
+}) {
+  const inputClass = "min-w-0 flex-1 border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-400";
+  return (
+    <div>
+      <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">{label}</label>
+      <div className="mt-1 flex gap-2 items-start">
+        {multiline ? (
+          <textarea
+            value={value}
+            onChange={(e) => onChangeText(e.target.value)}
+            placeholder={placeholder}
+            rows={2}
+            className={`${inputClass} resize-none`}
+          />
+        ) : (
+          <input
+            value={value}
+            onChange={(e) => onChangeText(e.target.value)}
+            placeholder={placeholder}
+            className={inputClass}
+          />
+        )}
+        <label className="relative flex-shrink-0 flex items-center cursor-pointer mt-0.5" title="Cor do texto">
+          <span
+            className="w-9 h-9 rounded-lg border border-gray-300 dark:border-gray-600 shadow-sm block"
+            style={{ backgroundColor: color }}
+          />
+          <input
+            type="color"
+            value={color}
+            onChange={(e) => onChangeColor(e.target.value)}
+            className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
+          />
+        </label>
+      </div>
     </div>
   );
 }
