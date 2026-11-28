@@ -1,10 +1,9 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { doc, setDoc } from "firebase/firestore";
-import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
-import { db, storage } from "@/lib/firebase";
+import { db } from "@/lib/firebase";
 import { useStoreData, StoreConfig } from "@/context/StoreDataContext";
 import { toast } from "sonner";
-import { Upload, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 
 const DAYS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
@@ -12,8 +11,6 @@ export function AdminLoja() {
   const { config } = useStoreData();
   const [form, setForm] = useState<StoreConfig>(config);
   const [saving, setSaving] = useState(false);
-  const [uploadingLogo, setUploadingLogo] = useState(false);
-  const logoInputRef = useRef<HTMLInputElement>(null);
 
   function field(key: keyof StoreConfig, value: string) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -26,21 +23,6 @@ export function AdminLoja() {
         ? prev.workingDays.filter((d) => d !== day)
         : [...prev.workingDays, day].sort(),
     }));
-  }
-
-  async function uploadLogo(file: File) {
-    setUploadingLogo(true);
-    try {
-      const storageRef = ref(storage, `store/logo.${file.name.split(".").pop()}`);
-      await uploadBytes(storageRef, file);
-      const url = await getDownloadURL(storageRef);
-      setForm((prev) => ({ ...prev, logoUrl: url }));
-      toast.success("Logo enviada!");
-    } catch {
-      toast.error("Erro ao enviar logo");
-    } finally {
-      setUploadingLogo(false);
-    }
   }
 
   async function save() {
@@ -57,35 +39,6 @@ export function AdminLoja() {
 
   return (
     <div className="space-y-6">
-      {/* Logo */}
-      <div className="space-y-2">
-        <label className="text-sm font-semibold text-gray-700">Logo da loja</label>
-        <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-full border-2 border-dashed border-gray-300 overflow-hidden flex items-center justify-center bg-gray-50">
-            {form.logoUrl ? (
-              <img src={form.logoUrl} alt="Logo" className="w-full h-full object-cover" />
-            ) : (
-              <span className="text-xs text-gray-400 text-center">Sem logo</span>
-            )}
-          </div>
-          <button
-            onClick={() => logoInputRef.current?.click()}
-            disabled={uploadingLogo}
-            className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50 disabled:opacity-50"
-          >
-            {uploadingLogo ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
-            {uploadingLogo ? "Enviando..." : "Alterar logo"}
-          </button>
-          <input
-            ref={logoInputRef}
-            type="file"
-            accept="image/*"
-            className="hidden"
-            onChange={(e) => e.target.files?.[0] && uploadLogo(e.target.files[0])}
-          />
-        </div>
-      </div>
-
       {/* Nome */}
       <Field label="Nome da loja" value={form.name} onChange={(v) => field("name", v)} />
 

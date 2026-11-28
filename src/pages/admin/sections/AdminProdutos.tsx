@@ -1,11 +1,10 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { collection, doc, setDoc, deleteDoc } from "firebase/firestore";
-import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
-import { db, storage } from "@/lib/firebase";
+import { db } from "@/lib/firebase";
 import { useStoreData } from "@/context/StoreDataContext";
 import { Product } from "@/data/products";
 import { toast } from "sonner";
-import { Pencil, Trash2, Plus, X, Upload, Loader2, ChevronDown, ChevronUp } from "lucide-react";
+import { Pencil, Trash2, Plus, X, Loader2, ChevronDown, ChevronUp } from "lucide-react";
 
 interface ProductForm {
   id: string;
@@ -93,9 +92,7 @@ export function AdminProdutos() {
   const [isNew, setIsNew] = useState(false);
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [uploadingImg, setUploadingImg] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
-  const imgInputRef = useRef<HTMLInputElement>(null);
 
   function openEdit(product: Product, index: number) {
     setIsNew(false);
@@ -107,23 +104,6 @@ export function AdminProdutos() {
     setIsNew(true);
     setEditingForm({ ...emptyForm, order: String(products.length) });
     setShowAdvanced(false);
-  }
-
-  async function uploadImage(file: File) {
-    if (!editingForm) return;
-    setUploadingImg(true);
-    try {
-      const id = editingForm.id || `new-${Date.now()}`;
-      const storageRef = ref(storage, `products/${id}/image.${file.name.split(".").pop()}`);
-      await uploadBytes(storageRef, file);
-      const url = await getDownloadURL(storageRef);
-      setEditingForm((p) => p && ({ ...p, imageUrl: url }));
-      toast.success("Foto enviada!");
-    } catch {
-      toast.error("Erro ao enviar foto");
-    } finally {
-      setUploadingImg(false);
-    }
   }
 
   async function save() {
@@ -175,26 +155,12 @@ export function AdminProdutos() {
         </div>
 
         <div className="space-y-4">
-          {/* Foto */}
-          <div className="flex items-center gap-4">
-            <div className="w-20 h-20 rounded-xl border-2 border-dashed border-gray-300 overflow-hidden flex items-center justify-center bg-gray-50 shrink-0">
-              {editingForm.imageUrl ? (
-                <img src={editingForm.imageUrl} alt="" className="w-full h-full object-cover" />
-              ) : (
-                <span className="text-xs text-gray-400 text-center px-1">Sem foto</span>
-              )}
+          {/* Foto (somente visualização) */}
+          {editingForm.imageUrl && (
+            <div className="w-20 h-20 rounded-xl border overflow-hidden shrink-0">
+              <img src={editingForm.imageUrl} alt="" className="w-full h-full object-cover" />
             </div>
-            <button
-              onClick={() => imgInputRef.current?.click()}
-              disabled={uploadingImg}
-              className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50 disabled:opacity-50"
-            >
-              {uploadingImg ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
-              {uploadingImg ? "Enviando..." : "Alterar foto"}
-            </button>
-            <input ref={imgInputRef} type="file" accept="image/*" className="hidden"
-              onChange={(e) => e.target.files?.[0] && uploadImage(e.target.files[0])} />
-          </div>
+          )}
 
           {/* Dados básicos */}
           <FormField label="Nome *" value={editingForm.name}
