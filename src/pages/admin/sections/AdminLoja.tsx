@@ -83,19 +83,30 @@ export function AdminLoja() {
           />
         </div>
         {/* Preview */}
-        <div className="mt-3 rounded-xl bg-gradient-to-br from-purple-700 to-purple-500 px-5 py-5">
-          <h1 className="text-2xl font-extrabold leading-tight">
-            <span style={{ color: form.bannerTitleColor || "#ffffff" }}>
-              {form.bannerTitle || <span className="opacity-40">Título linha 1</span>}
-            </span>
-            <br />
-            <span style={{ color: form.bannerTitleHighlightColor || "#a3e635" }}>
-              {form.bannerTitleHighlight || <span className="opacity-40">Título linha 2</span>}
-            </span>
-          </h1>
-          <p className="mt-3 text-sm font-semibold leading-relaxed" style={{ color: form.bannerSubtitleColor || "#ffffffcc" }}>
-            {form.bannerSubtitle || <span className="text-white opacity-40">Subtítulo</span>}
-          </p>
+        <div className="mt-3 overflow-hidden rounded-xl" style={{ height: 110 }}>
+          <div
+            className="bg-gradient-to-br from-purple-700 to-purple-500 rounded-b-[40px] overflow-hidden"
+            style={{ transform: "scale(0.55)", transformOrigin: "top left", width: "182%", paddingTop: 24, paddingBottom: 40 }}
+          >
+            <div className="px-6 grid grid-cols-2 gap-6 items-center">
+              <div>
+                <h1 className="text-5xl font-extrabold leading-tight whitespace-nowrap">
+                  <span style={{ color: form.bannerTitleColor || "#ffffff" }}>
+                    {form.bannerTitle || <span className="text-white opacity-40">Título linha 1</span>}
+                  </span><br />
+                  <span style={{ color: form.bannerTitleHighlightColor || "#a3e635" }}>
+                    {form.bannerTitleHighlight || <span className="text-white opacity-40">Título linha 2</span>}
+                  </span>
+                </h1>
+                <p className="mt-4 text-base font-semibold leading-relaxed" style={{ color: form.bannerSubtitleColor || "#ffffffcc" }}>
+                  {form.bannerSubtitle || <span className="text-white opacity-40">Subtítulo</span>}
+                </p>
+              </div>
+              <div className="flex justify-end">
+                <img src="/acai-banner.png" alt="" className="w-[380px] drop-shadow-xl translate-y-4" onError={(e) => (e.currentTarget.style.display = "none")} />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
