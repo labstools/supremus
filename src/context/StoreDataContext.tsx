@@ -104,7 +104,7 @@ export function StoreDataProvider({ children }: { children: React.ReactNode }) {
     const unsubConfig = onSnapshot(
       doc(db, "config", "store"),
       (snap) => {
-        if (snap.exists()) setConfig(snap.data() as StoreConfig);
+        if (snap.exists()) setConfig({ ...defaultConfig, ...snap.data() as StoreConfig });
         setConfigLoaded(true);
       },
       () => setConfigLoaded(true)
