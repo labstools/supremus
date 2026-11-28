@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { collection, doc, setDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { StoreDataProvider } from "@/context/StoreDataContext";
@@ -8,7 +8,7 @@ import { AdminCategorias } from "./sections/AdminCategorias";
 import { products as staticProducts, categories as staticCategories } from "@/data/products";
 import { storeConfig } from "@/data/storeConfig";
 import { toast } from "sonner";
-import { LogOut, Store, Package, Tag, Download, Loader2, Lock } from "lucide-react";
+import { LogOut, Store, Package, Tag, Download, Loader2, Lock, Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD;
@@ -17,14 +17,14 @@ const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD;
 function AdminLogin({ onLogin }: { onLogin: () => void }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  function tryLogin(e: React.FormEvent) {
+  async function tryLogin(e: React.FormEvent) {
     e.preventDefault();
-    if (!ADMIN_PASSWORD) {
-      setError(true);
-      return;
-    }
+    if (!ADMIN_PASSWORD) { setError(true); return; }
     if (password === ADMIN_PASSWORD) {
+      setLoading(true);
+      await new Promise((r) => setTimeout(r, 600));
       sessionStorage.setItem("adminAuth", "1");
       onLogin();
     } else {
@@ -43,7 +43,6 @@ function AdminLogin({ onLogin }: { onLogin: () => void }) {
           <h1 className="text-2xl font-bold text-gray-900">Painel Admin</h1>
           <p className="text-sm text-gray-500 mt-1">Opa Açaí</p>
         </div>
-
         <form onSubmit={tryLogin} className="bg-white rounded-2xl shadow-sm border p-6 space-y-4">
           <div>
             <label className="text-sm font-medium text-gray-700">Senha</label>
@@ -64,11 +63,9 @@ function AdminLogin({ onLogin }: { onLogin: () => void }) {
               </p>
             )}
           </div>
-          <button
-            type="submit"
-            className="w-full py-3 bg-purple-600 text-white rounded-xl font-semibold hover:bg-purple-700 transition"
-          >
-            Entrar
+          <button type="submit" disabled={loading} className="w-full flex items-center justify-center gap-2 py-3 bg-purple-600 text-white rounded-xl font-semibold hover:bg-purple-700 disabled:opacity-70 transition">
+            {loading && <Loader2 className="w-4 h-4 animate-spin" />}
+            {loading ? "Entrando..." : "Entrar"}
           </button>
         </form>
       </div>
@@ -82,6 +79,20 @@ type Tab = "loja" | "produtos" | "categorias";
 function AdminDashboard({ onLogout }: { onLogout: () => void }) {
   const [tab, setTab] = useState<Tab>("loja");
   const [seeding, setSeeding] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [dark, setDark] = useState(() => {
+    try { return localStorage.getItem("adminDark") === "1"; } catch { return false; }
+  });
+
+  async function handleLogout() {
+    setLoggingOut(true);
+    await new Promise((r) => setTimeout(r, 600));
+    onLogout();
+  }
+
+  useEffect(() => {
+    try { localStorage.setItem("adminDark", dark ? "1" : "0"); } catch {}
+  }, [dark]);
 
   async function seedData() {
     if (!confirm("Importar dados de exemplo do cardápio atual para o Firebase? Isso NÃO apaga dados existentes.")) return;
@@ -130,66 +141,74 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white border-b sticky top-0 z-10">
-        <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-lg font-bold text-gray-900">Painel Admin</span>
-          </div>
-          <div className="flex items-center gap-2">
-            {/* botão oculto — usar só para seed inicial do Firebase */}
-            <button
-              onClick={seedData}
-              disabled={seeding}
-              title="Importar dados iniciais para o Firebase (usar apenas uma vez)"
-              className="hidden items-center gap-1.5 px-3 py-1.5 text-xs border rounded-lg text-gray-600 hover:bg-gray-50 disabled:opacity-50 transition"
-            >
-              {seeding ? <Loader2 className="w-3 h-3 animate-spin" /> : <Download className="w-3 h-3" />}
-              {seeding ? "Importando..." : "Importar dados"}
-            </button>
-            <button
-              onClick={onLogout}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs border rounded-lg text-gray-600 hover:bg-gray-50 transition"
-            >
-              <LogOut className="w-3 h-3" />
-              Sair
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Tabs */}
-      <div className="bg-white border-b">
-        <div className="max-w-3xl mx-auto px-4">
-          <div className="flex">
-            {tabs.map((t) => (
+    <div className={dark ? "dark" : ""}>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+        {/* Header */}
+        <header className="bg-white dark:bg-gray-900 border-b dark:border-gray-800 sticky top-0 z-10">
+          <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
+            <span className="text-lg font-bold text-gray-900 dark:text-white">Painel Admin</span>
+            <div className="flex items-center gap-2">
+              {/* botão oculto — usar só para seed inicial do Firebase */}
               <button
-                key={t.id}
-                onClick={() => setTab(t.id)}
-                className={cn(
-                  "flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition",
-                  tab === t.id
-                    ? "border-purple-600 text-purple-700"
-                    : "border-transparent text-gray-500 hover:text-gray-700"
-                )}
+                onClick={seedData}
+                disabled={seeding}
+                title="Importar dados iniciais para o Firebase (usar apenas uma vez)"
+                className="hidden items-center gap-1.5 px-3 py-1.5 text-xs border rounded-lg text-gray-600 hover:bg-gray-50 disabled:opacity-50 transition"
               >
-                {t.icon}
-                {t.label}
+                {seeding ? <Loader2 className="w-3 h-3 animate-spin" /> : <Download className="w-3 h-3" />}
+                {seeding ? "Importando..." : "Importar dados"}
               </button>
-            ))}
+              <button
+                onClick={() => setDark(!dark)}
+                title={dark ? "Modo claro" : "Modo escuro"}
+                className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+              >
+                {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              </button>
+              <button
+                onClick={handleLogout}
+                disabled={loggingOut}
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs border border-red-200 dark:border-red-900 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 disabled:opacity-50 transition"
+              >
+                {loggingOut ? <Loader2 className="w-3 h-3 animate-spin" /> : <LogOut className="w-3 h-3" />}
+                Sair
+              </button>
+            </div>
+          </div>
+        </header>
+
+        {/* Tabs */}
+        <div className="bg-white dark:bg-gray-900 border-b dark:border-gray-800">
+          <div className="max-w-3xl mx-auto px-4">
+            <div className="flex">
+              {tabs.map((t) => (
+                <button
+                  key={t.id}
+                  onClick={() => setTab(t.id)}
+                  className={cn(
+                    "flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition",
+                    tab === t.id
+                      ? "border-purple-600 text-purple-700 dark:text-purple-400"
+                      : "border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
+                  )}
+                >
+                  {t.icon}
+                  {t.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Content */}
-      <main className="max-w-3xl mx-auto px-4 py-6">
-        <div className="bg-white rounded-2xl border shadow-sm p-6">
-          {tab === "loja" && <AdminLoja />}
-          {tab === "produtos" && <AdminProdutos />}
-          {tab === "categorias" && <AdminCategorias />}
-        </div>
-      </main>
+        {/* Content */}
+        <main className="max-w-3xl mx-auto px-4 py-6">
+          <div className="bg-white dark:bg-gray-900 rounded-2xl border dark:border-gray-800 shadow-sm p-6">
+            {tab === "loja" && <AdminLoja />}
+            {tab === "produtos" && <AdminProdutos />}
+            {tab === "categorias" && <AdminCategorias />}
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

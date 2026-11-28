@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { doc, setDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useStoreData, StoreConfig } from "@/context/StoreDataContext";
@@ -11,6 +11,10 @@ export function AdminLoja() {
   const { config } = useStoreData();
   const [form, setForm] = useState<StoreConfig>(config);
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (!saving) setForm(config);
+  }, [config]);
 
   function field(key: keyof StoreConfig, value: string) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -57,25 +61,25 @@ export function AdminLoja() {
 
       {/* Horário */}
       <div>
-        <label className="text-sm font-semibold text-gray-700">Horário de funcionamento</label>
+        <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Horário de funcionamento</label>
         <div className="flex items-center gap-3 mt-2">
           <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-500">Abre às</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">Abre às</span>
             <input
               type="time"
               value={form.hours.open}
               onChange={(e) => setForm((p) => ({ ...p, hours: { ...p.hours, open: e.target.value } }))}
-              className="border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400"
+              className="border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400"
             />
           </div>
           <span className="text-gray-400">→</span>
           <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-500">Fecha às</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">Fecha às</span>
             <input
               type="time"
               value={form.hours.close}
               onChange={(e) => setForm((p) => ({ ...p, hours: { ...p.hours, close: e.target.value } }))}
-              className="border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400"
+              className="border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400"
             />
           </div>
         </div>
@@ -83,7 +87,7 @@ export function AdminLoja() {
 
       {/* Dias */}
       <div>
-        <label className="text-sm font-semibold text-gray-700">Dias de funcionamento</label>
+        <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Dias de funcionamento</label>
         <div className="flex gap-2 mt-2 flex-wrap">
           {DAYS.map((name, i) => (
             <button
@@ -92,7 +96,7 @@ export function AdminLoja() {
               className={`px-3 py-1.5 rounded-full text-sm font-medium transition ${
                 form.workingDays.includes(i)
                   ? "bg-purple-600 text-white"
-                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                  : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700"
               }`}
             >
               {name}
@@ -103,12 +107,12 @@ export function AdminLoja() {
 
       {/* Google Maps Embed */}
       <div>
-        <label className="text-sm font-semibold text-gray-700">URL do Google Maps (embed)</label>
+        <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">URL do Google Maps (embed)</label>
         <textarea
           value={form.googleMapsEmbed}
           onChange={(e) => field("googleMapsEmbed", e.target.value)}
           rows={3}
-          className="mt-1 w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400 resize-none"
+          className="mt-1 w-full border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400 resize-none"
           placeholder="https://www.google.com/maps/embed?..."
         />
       </div>
@@ -128,25 +132,17 @@ export function AdminLoja() {
   );
 }
 
-function Field({
-  label,
-  value,
-  onChange,
-  placeholder,
-}: {
-  label: string;
-  value: string;
-  onChange: (v: string) => void;
-  placeholder?: string;
+function Field({ label, value, onChange, placeholder }: {
+  label: string; value: string; onChange: (v: string) => void; placeholder?: string;
 }) {
   return (
     <div>
-      <label className="text-sm font-semibold text-gray-700">{label}</label>
+      <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">{label}</label>
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="mt-1 w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400"
+        className="mt-1 w-full border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-400"
       />
     </div>
   );

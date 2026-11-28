@@ -50,42 +50,42 @@ export function AdminCategorias() {
       {/* Lista */}
       <div className="space-y-2">
         {categories.map((cat) => (
-          <div key={cat.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-xl border">
+          <div key={cat.id} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-xl border dark:border-gray-700">
             <div className="flex items-center gap-3">
               <span className="text-xl">{cat.icon}</span>
-              <span className="font-medium text-gray-800">{cat.name}</span>
-              <span className="text-xs text-gray-400">({cat.id})</span>
+              <span className="font-medium text-gray-800 dark:text-gray-100">{cat.name}</span>
+              <span className="text-xs text-gray-400 dark:text-gray-500">({cat.id})</span>
             </div>
             <button
               onClick={() => deleteCategory(cat.id)}
               disabled={deletingId === cat.id}
-              className="p-2 text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition disabled:opacity-50"
+              className="p-2 text-red-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition disabled:opacity-50"
             >
               {deletingId === cat.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
             </button>
           </div>
         ))}
         {categories.length === 0 && (
-          <p className="text-sm text-gray-400 text-center py-4">Nenhuma categoria</p>
+          <p className="text-sm text-gray-400 dark:text-gray-500 text-center py-4">Nenhuma categoria</p>
         )}
       </div>
 
       {/* Adicionar */}
-      <div className="border-t pt-6">
-        <h3 className="font-semibold text-gray-700 mb-4">Nova categoria</h3>
+      <div className="border-t dark:border-gray-800 pt-6">
+        <h3 className="font-semibold text-gray-700 dark:text-gray-300 mb-4">Nova categoria</h3>
         <div className="flex gap-3">
           <input
             value={newIcon}
             onChange={(e) => setNewIcon(e.target.value)}
             placeholder="Emoji"
-            className="w-16 border rounded-lg px-3 py-2 text-sm text-center focus:outline-none focus:ring-2 focus:ring-purple-400"
+            className="w-16 border dark:border-gray-700 rounded-lg px-3 py-2 text-sm text-center bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400"
           />
           <input
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             placeholder="Nome da categoria"
             onKeyDown={(e) => e.key === "Enter" && addCategory()}
-            className="flex-1 border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400"
+            className="flex-1 border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-400"
           />
           <button
             onClick={addCategory}
