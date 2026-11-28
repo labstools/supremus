@@ -53,6 +53,16 @@ export function AdminLoja() {
 
   return (
     <div className="space-y-6">
+      {/* Banner */}
+      <div>
+        <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Texto do banner</label>
+        <div className="mt-2 space-y-2">
+          <Field label="Linha 1 (branca)" value={form.bannerTitle} onChange={(v) => field("bannerTitle", v)} placeholder="O sabor que você ama," />
+          <Field label="Linha 2 (verde destacada)" value={form.bannerTitleHighlight} onChange={(v) => field("bannerTitleHighlight", v)} placeholder="no conforto da sua casa!" />
+          <Field label="Subtítulo" value={form.bannerSubtitle} onChange={(v) => field("bannerSubtitle", v)} placeholder="Açaí, sorvetes, milk-shakes e muito mais, pertinho de você." />
+        </div>
+      </div>
+
       {/* Nome */}
       <Field label="Nome da loja" value={form.name} onChange={(v) => field("name", v)} />
 
@@ -135,16 +145,6 @@ export function AdminLoja() {
           className="mt-1 w-full border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400 resize-none"
           placeholder="https://www.google.com/maps/embed?..."
         />
-      </div>
-
-      {/* Banner */}
-      <div>
-        <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Texto do banner</label>
-        <div className="mt-2 space-y-2">
-          <Field label="Linha 1 (branca)" value={form.bannerTitle} onChange={(v) => field("bannerTitle", v)} placeholder="O sabor que você ama," />
-          <Field label="Linha 2 (verde destacada)" value={form.bannerTitleHighlight} onChange={(v) => field("bannerTitleHighlight", v)} placeholder="no conforto da sua casa!" />
-          <Field label="Subtítulo" value={form.bannerSubtitle} onChange={(v) => field("bannerSubtitle", v)} placeholder="Açaí, sorvetes, milk-shakes e muito mais, pertinho de você." />
-        </div>
       </div>
 
       {/* Copyright */}
