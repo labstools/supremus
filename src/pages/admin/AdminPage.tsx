@@ -41,7 +41,6 @@ function AdminLogin({ onLogin }: { onLogin: () => void }) {
             <Lock className="w-7 h-7 text-purple-600" />
           </div>
           <h1 className="text-2xl font-bold text-gray-900">Painel Admin</h1>
-          <p className="text-sm text-gray-500 mt-1">Opa Açaí</p>
         </div>
         <form onSubmit={tryLogin} className="bg-white rounded-2xl shadow-sm border p-6 space-y-4">
           <div>
