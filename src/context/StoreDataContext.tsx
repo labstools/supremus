@@ -17,6 +17,9 @@ export interface StoreConfig {
   googleMapsEmbed: string;
   googleReview: string;
   copyright: string;
+  bannerTitle: string;
+  bannerTitleHighlight: string;
+  bannerSubtitle: string;
 }
 
 export interface Category {
@@ -67,6 +70,9 @@ const defaultConfig: StoreConfig = {
   googleMapsEmbed: staticConfig.location.googleMapsEmbed,
   googleReview: staticConfig.contact.googleReview,
   copyright: staticConfig.copyright,
+  bannerTitle: "O sabor que você ama,",
+  bannerTitleHighlight: "no conforto da sua casa!",
+  bannerSubtitle: "Açaí, sorvetes, milk-shakes e muito mais, pertinho de você.",
 };
 
 const defaultCategories: Category[] = staticCategories.map((c, i) => ({

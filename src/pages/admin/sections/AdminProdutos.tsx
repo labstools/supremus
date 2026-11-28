@@ -4,7 +4,7 @@ import { db } from "@/lib/firebase";
 import { useStoreData } from "@/context/StoreDataContext";
 import { Product } from "@/data/products";
 import { toast } from "sonner";
-import { Pencil, Trash2, Plus, X, Loader2, ChevronDown, ChevronUp, GripVertical } from "lucide-react";
+import { Pencil, Trash2, Plus, X, Loader2, ChevronDown, ChevronUp, GripVertical, Check } from "lucide-react";
 import {
   DndContext,
   closestCenter,
@@ -171,6 +171,7 @@ export function AdminProdutos() {
   const [originalForm, setOriginalForm] = useState<ProductForm | null>(null);
   const [isNew, setIsNew] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [togglingId, setTogglingId] = useState<string | null>(null);
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -217,8 +218,12 @@ export function AdminProdutos() {
         : editingForm.id;
       await setDoc(doc(db, "products", id), formToFirestore(editingForm));
       toast.success(isNew ? "Produto criado!" : "Produto salvo!");
-      setEditingForm(null);
-      setOriginalForm(null);
+      setSaved(true);
+      setTimeout(() => {
+        setSaved(false);
+        setEditingForm(null);
+        setOriginalForm(null);
+      }, 1000);
     } catch {
       toast.error("Erro ao salvar produto");
     } finally {
@@ -402,10 +407,16 @@ export function AdminProdutos() {
               className="flex-1 py-3 border dark:border-gray-700 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition">
               Cancelar
             </button>
-            <button onClick={save} disabled={saving}
-              className="flex-1 flex items-center justify-center gap-2 py-3 bg-purple-600 text-white rounded-xl font-semibold hover:bg-purple-700 disabled:opacity-50 transition">
-              {saving && <Loader2 className="w-4 h-4 animate-spin" />}
-              {saving ? "Salvando..." : "Salvar"}
+            <button onClick={save} disabled={saving || saved || (!isNew && !isDirty)}
+              className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-semibold transition ${
+                saved
+                  ? "bg-green-500 text-white"
+                  : isNew || isDirty
+                  ? "bg-purple-600 text-white hover:bg-purple-700"
+                  : "bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 cursor-not-allowed"
+              }`}>
+              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : saved ? <Check className="w-4 h-4" /> : null}
+              {saving ? "Salvando..." : saved ? "Salvo!" : isNew || isDirty ? "Salvar" : "Sem alterações"}
             </button>
           </div>
         </div>

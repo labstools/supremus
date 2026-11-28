@@ -137,6 +137,16 @@ export function AdminLoja() {
         />
       </div>
 
+      {/* Banner */}
+      <div>
+        <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Texto do banner</label>
+        <div className="mt-2 space-y-2">
+          <Field label="Linha 1 (branca)" value={form.bannerTitle} onChange={(v) => field("bannerTitle", v)} placeholder="O sabor que você ama," />
+          <Field label="Linha 2 (verde destacada)" value={form.bannerTitleHighlight} onChange={(v) => field("bannerTitleHighlight", v)} placeholder="no conforto da sua casa!" />
+          <Field label="Subtítulo" value={form.bannerSubtitle} onChange={(v) => field("bannerSubtitle", v)} placeholder="Açaí, sorvetes, milk-shakes e muito mais, pertinho de você." />
+        </div>
+      </div>
+
       {/* Copyright */}
       <Field label="Texto de copyright" value={form.copyright} onChange={(v) => field("copyright", v)} />
 
