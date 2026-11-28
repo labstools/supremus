@@ -56,21 +56,42 @@ export function AdminLoja() {
       {/* Banner */}
       <div>
         <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">Texto do banner</label>
-        <div className="mt-2 space-y-2">
-          <Field label="Título — linha 1" value={form.bannerTitle} onChange={(v) => field("bannerTitle", v)} placeholder="O sabor que você ama," />
-          <Field label="Título — linha 2" value={form.bannerTitleHighlight} onChange={(v) => field("bannerTitleHighlight", v)} placeholder="no conforto da sua casa!" />
-          <Field label="Subtítulo" value={form.bannerSubtitle} onChange={(v) => field("bannerSubtitle", v)} placeholder="Açaí, sorvetes, milk-shakes e muito mais, pertinho de você." />
+        <div className="mt-2 space-y-3">
+          <BannerField
+            label="Título — linha 1"
+            value={form.bannerTitle}
+            color={form.bannerTitleColor}
+            onChangeText={(v) => field("bannerTitle", v)}
+            onChangeColor={(v) => field("bannerTitleColor", v)}
+            placeholder="O sabor que você ama,"
+          />
+          <BannerField
+            label="Título — linha 2"
+            value={form.bannerTitleHighlight}
+            color={form.bannerTitleHighlightColor}
+            onChangeText={(v) => field("bannerTitleHighlight", v)}
+            onChangeColor={(v) => field("bannerTitleHighlightColor", v)}
+            placeholder="no conforto da sua casa!"
+          />
+          <BannerField
+            label="Subtítulo"
+            value={form.bannerSubtitle}
+            color={form.bannerSubtitleColor}
+            onChangeText={(v) => field("bannerSubtitle", v)}
+            onChangeColor={(v) => field("bannerSubtitleColor", v)}
+            placeholder="Açaí, sorvetes, milk-shakes e muito mais, pertinho de você."
+          />
         </div>
         {/* Preview */}
         <div className="mt-3 rounded-xl bg-gradient-to-br from-purple-700 to-purple-500 px-5 py-4">
-          <p className="text-xl font-extrabold text-white leading-tight">
-            {form.bannerTitle || <span className="opacity-40">Título linha 1</span>}
+          <p className="text-xl font-extrabold leading-tight" style={{ color: form.bannerTitleColor }}>
+            {form.bannerTitle || <span className="opacity-40 text-white">Título linha 1</span>}
           </p>
-          <p className="text-xl font-extrabold text-[#a3e635] leading-tight">
-            {form.bannerTitleHighlight || <span className="text-white opacity-40">Título linha 2</span>}
+          <p className="text-xl font-extrabold leading-tight" style={{ color: form.bannerTitleHighlightColor }}>
+            {form.bannerTitleHighlight || <span className="opacity-40 text-white">Título linha 2</span>}
           </p>
-          <p className="mt-2 text-xs font-semibold text-white/80 leading-relaxed">
-            {form.bannerSubtitle || <span className="opacity-40">Subtítulo</span>}
+          <p className="mt-2 text-xs font-semibold leading-relaxed" style={{ color: form.bannerSubtitleColor }}>
+            {form.bannerSubtitle || <span className="opacity-40 text-white">Subtítulo</span>}
           </p>
         </div>
       </div>
@@ -192,6 +213,37 @@ function Field({ label, value, onChange, placeholder }: {
         placeholder={placeholder}
         className="mt-1 w-full border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-400"
       />
+    </div>
+  );
+}
+
+function BannerField({ label, value, color, onChangeText, onChangeColor, placeholder }: {
+  label: string; value: string; color: string;
+  onChangeText: (v: string) => void; onChangeColor: (v: string) => void; placeholder?: string;
+}) {
+  return (
+    <div>
+      <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">{label}</label>
+      <div className="mt-1 flex gap-2">
+        <input
+          value={value}
+          onChange={(e) => onChangeText(e.target.value)}
+          placeholder={placeholder}
+          className="flex-1 border dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-400"
+        />
+        <label className="relative flex items-center cursor-pointer" title="Cor do texto">
+          <span
+            className="w-9 h-9 rounded-lg border border-gray-300 dark:border-gray-600 shadow-sm flex-shrink-0"
+            style={{ backgroundColor: color }}
+          />
+          <input
+            type="color"
+            value={color}
+            onChange={(e) => onChangeColor(e.target.value)}
+            className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
+          />
+        </label>
+      </div>
     </div>
   );
 }

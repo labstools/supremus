@@ -18,8 +18,11 @@ export interface StoreConfig {
   googleReview: string;
   copyright: string;
   bannerTitle: string;
+  bannerTitleColor: string;
   bannerTitleHighlight: string;
+  bannerTitleHighlightColor: string;
   bannerSubtitle: string;
+  bannerSubtitleColor: string;
 }
 
 export interface Category {
@@ -71,8 +74,11 @@ const defaultConfig: StoreConfig = {
   googleReview: staticConfig.contact.googleReview,
   copyright: staticConfig.copyright,
   bannerTitle: "O sabor que você ama,",
+  bannerTitleColor: "#ffffff",
   bannerTitleHighlight: "no conforto da sua casa!",
+  bannerTitleHighlightColor: "#a3e635",
   bannerSubtitle: "Açaí, sorvetes, milk-shakes e muito mais, pertinho de você.",
+  bannerSubtitleColor: "#ffffffcc",
 };
 
 const defaultCategories: Category[] = staticCategories.map((c, i) => ({
