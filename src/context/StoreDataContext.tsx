@@ -39,6 +39,7 @@ export interface Category {
 interface StoreDataContextType {
   config: StoreConfig;
   products: Product[];
+  allProducts: Product[];
   categories: Category[];
   isOpen: boolean;
   storeStatusMessage: string;
@@ -99,6 +100,7 @@ const defaultCategories: Category[] = staticCategories.map((c, i) => ({
 const StoreDataContext = createContext<StoreDataContextType>({
   config: defaultConfig,
   products: staticProducts,
+  allProducts: staticProducts,
   categories: defaultCategories,
   isOpen: false,
   storeStatusMessage: "",
@@ -108,6 +110,7 @@ const StoreDataContext = createContext<StoreDataContextType>({
 export function StoreDataProvider({ children }: { children: React.ReactNode }) {
   const [config, setConfig] = useState<StoreConfig>(defaultConfig);
   const [products, setProducts] = useState<Product[]>(staticProducts);
+  const [allProducts, setAllProducts] = useState<Product[]>(staticProducts);
   const [categories, setCategories] = useState<Category[]>(defaultCategories);
   const [loading, setLoading] = useState(true);
   const [configLoaded, setConfigLoaded] = useState(false);
@@ -138,9 +141,9 @@ export function StoreDataProvider({ children }: { children: React.ReactNode }) {
                 image: data.imageUrl || staticProduct?.image,
               } as Product;
             })
-            .filter((p) => (p as any).active !== false)
             .sort((a, b) => ((a as any).order ?? 0) - ((b as any).order ?? 0));
-          setProducts(fetched);
+          setAllProducts(fetched);
+          setProducts(fetched.filter((p) => (p as any).active !== false));
         }
         setProductsLoaded(true);
       },
@@ -179,7 +182,7 @@ export function StoreDataProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <StoreDataContext.Provider
-      value={{ config, products, categories, isOpen, storeStatusMessage, loading }}
+      value={{ config, products, allProducts, categories, isOpen, storeStatusMessage, loading }}
     >
       {children}
     </StoreDataContext.Provider>
